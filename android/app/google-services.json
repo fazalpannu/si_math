@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "757488584103",
+    "project_id": "simath-6a99b",
+    "storage_bucket": "simath-6a99b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:757488584103:android:2b0898951adaf42af76282",
+        "android_client_info": {
+          "package_name": "com.example.simath"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "757488584103-06om2g673p747h1vfgchjeqvdpao748b.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.simath",
+            "certificate_hash": "7afb46a5ffa60747ebf5891bb6f7f035245516c8"
+          }
+        },
+        {
+          "client_id": "757488584103-l5gmdqutm8pmrfhgvfff3u0uojmaj2ve.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDY621IF4o1pCmJ_vz0No7mGQO_0yrRyNA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "757488584103-l5gmdqutm8pmrfhgvfff3u0uojmaj2ve.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "757488584103-f4jlqcclv4ms1cvbcu6o12v8pe7je2i3.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.simath"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
