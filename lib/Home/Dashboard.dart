@@ -94,28 +94,40 @@ class DashboardScreen extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: isDark ? AppColors.darkSurface : Colors.white,
                   borderRadius: BorderRadius.circular(12),
+                  border: isDark 
+                      ? Border.all(color: AppColors.darkSurfaceVariant, width: 1)
+                      : null,
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.05),
+                      color: isDark 
+                          ? Colors.black.withOpacity(0.3)
+                          : Colors.black.withOpacity(0.05),
                       blurRadius: 10,
                       offset: const Offset(0, 2),
                     ),
                   ],
                 ),
-                child: const TextField(
+                child: TextField(
+                  style: TextStyle(
+                    fontFamily: 'Montserrat Alternates',
+                    fontWeight: FontWeight.w500,
+                    fontSize: 16,
+                    height: 1.0,
+                    letterSpacing: 0.0,
+                    color: isDark ? AppColors.darkOnSurface : Colors.black,
+                  ),
                   decoration: InputDecoration(
                     hintText: 'Search now...',
                     border: InputBorder.none,
-                    icon: Icon(Icons.search, color: Colors.grey),
-                  ),
-                  style: TextStyle(
-                    fontFamily: 'Montserrat Alternates',
-                    fontWeight: FontWeight.w500, // Medium = 500
-                    fontSize: 16,
-                    height: 1.0, // line-height: 100%
-                    letterSpacing: 0.0, // letter-spacing: 0%
+                    icon: Icon(
+                      Icons.search, 
+                      color: isDark ? AppColors.darkOnSurfaceVariant : Colors.grey,
+                    ),
+                    hintStyle: TextStyle(
+                      color: isDark ? AppColors.darkOnSurfaceVariant : Colors.grey,
+                    ),
                   ),
                 ),
               ),
@@ -124,10 +136,11 @@ class DashboardScreen extends StatelessWidget {
               Text(
                 'Choose Learning Method',
                 style: GoogleFonts.roboto(
-                  fontWeight: FontWeight.w700, // Bold (700)
+                  fontWeight: FontWeight.w700,
                   fontSize: 16,
-                  height: 1.0, // line-height: 100%
+                  height: 1.0,
                   letterSpacing: 0.0,
+                  color: isDark ? AppColors.darkOnSurface : Colors.black,
                 ),
               ),
               const SizedBox(height: 24),
@@ -166,10 +179,11 @@ class DashboardScreen extends StatelessWidget {
               Text(
                 'Your Progress',
                 style: GoogleFonts.roboto(
-                  fontWeight: FontWeight.w700, // Bold (700)
+                  fontWeight: FontWeight.w700,
                   fontSize: 16,
-                  height: 1.0, // line-height: 100%
+                  height: 1.0,
                   letterSpacing: 0.0,
+                  color: isDark ? AppColors.darkOnSurface : Colors.black,
                 ),
               ),
               const SizedBox(height: 16), // Statistics Cards Grid
@@ -229,16 +243,22 @@ class DashboardScreen extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
+                  Text(
                     'Popular lessons',
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
+                      color: isDark ? AppColors.darkOnSurface : Colors.black,
                     ),
                   ),
                   TextButton(
                     onPressed: () {},
-                    child: const Text('See All'),
+                    child: Text(
+                      'See All',
+                      style: TextStyle(
+                        color: isDark ? AppColors.darkPrimary : null,
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -277,67 +297,74 @@ class DashboardScreen extends StatelessWidget {
     Color bgColor, {
     String? subtitle,
   }) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      height: 30,
-      decoration: BoxDecoration(
-        color: bgColor,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        mainAxisAlignment: MainAxisAlignment.start,
-        children: [
-          Row(
+    return Builder(
+      builder: (context) {
+        final isDark = Theme.of(context).brightness == Brightness.dark;
+        
+        return Container(
+          padding: const EdgeInsets.all(16),
+          height: 30,
+          decoration: BoxDecoration(
+            color: isDark ? AppColors.darkSurface : bgColor,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              Text(
-                emoji,
-                style: const TextStyle(fontSize: 28),
-              ),
-              if (subtitle != null) ...[
-                const SizedBox(width: 4),
-                Text(
-                  subtitle,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
+              Row(
+                children: [
+                  Text(
+                    emoji,
+                    style: const TextStyle(fontSize: 28),
                   ),
+                  if (subtitle != null) ...[
+                    const SizedBox(width: 4),
+                    Text(
+                      subtitle,
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        color: isDark ? AppColors.darkOnSurface : Colors.black,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+              Padding(
+                padding: const EdgeInsets.only(left: 8),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      value,
+                      style: GoogleFonts.roboto(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 16,
+                        height: 1.0,
+                        letterSpacing: 0.0,
+                        color: isDark ? AppColors.darkOnSurface : Colors.black,
+                      ),
+                    ),
+                    Text(
+                      label,
+                      style: GoogleFonts.roboto(
+                        fontWeight: FontWeight.w400,
+                        fontStyle: FontStyle.normal,
+                        fontSize: 12,
+                        height: 1.0,
+                        letterSpacing: 0.0,
+                        color: isDark ? AppColors.darkOnSurfaceVariant : const Color(0xFF848484),
+                      ),
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ],
           ),
-          Padding(
-            padding: const EdgeInsets.only(left: 8),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  value,
-                  style: GoogleFonts.roboto(
-                    fontWeight: FontWeight.w700,
-                    fontSize: 16,
-                    height: 1.0, // 100% line height
-                    letterSpacing: 0.0,
-                    color: Colors.black, // black background behind text
-                  ),
-                ),
-                Text(
-                  label,
-                  style: GoogleFonts.roboto(
-                    fontWeight: FontWeight.w400, // Regular
-                    fontStyle: FontStyle.normal,
-                    fontSize: 12,
-                    height: 1.0, // line-height: 100%
-                    letterSpacing: 0.0,
-                    color: Color(0xFF848484), // background: #848484
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
+        );
+      }
     );
   }
 
@@ -350,6 +377,7 @@ class DashboardScreen extends StatelessWidget {
   }) {
     return LayoutBuilder(
       builder: (context, constraints) {
+        final isDark = Theme.of(context).brightness == Brightness.dark;
         final screenWidth = MediaQuery.of(context).size.width;
 
         // Since height = 200, keep things proportional
@@ -364,11 +392,13 @@ class DashboardScreen extends StatelessWidget {
             width: cardWidth,
             margin: const EdgeInsets.only(bottom: 4),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: isDark ? AppColors.darkSurface : Colors.white,
               borderRadius: BorderRadius.circular(12),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
+                  color: isDark 
+                      ? Colors.black.withOpacity(0.3)
+                      : Colors.black.withOpacity(0.05),
                   blurRadius: 10,
                   offset: const Offset(0, 2),
                 ),
@@ -407,6 +437,7 @@ class DashboardScreen extends StatelessWidget {
                         style: TextStyle(
                           fontSize: fontSizeMedium,
                           fontWeight: FontWeight.w600,
+                          color: isDark ? AppColors.darkOnSurface : Colors.black,
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -418,7 +449,7 @@ class DashboardScreen extends StatelessWidget {
                         style: TextStyle(
                           fontSize: fontSizeSmall,
                           fontWeight: FontWeight.w500,
-                          color: Colors.grey[700],
+                          color: isDark ? AppColors.darkOnSurfaceVariant : Colors.grey[700],
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -434,13 +465,17 @@ class DashboardScreen extends StatelessWidget {
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 6, vertical: 2),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFFDF4F3),
+                              color: isDark 
+                                  ? AppColors.darkSurfaceVariant 
+                                  : const Color(0xFFFDF4F3),
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text(
                               time,
                               style: TextStyle(
-                                color: const Color(0xFFCF4233),
+                                color: isDark 
+                                    ? AppColors.darkPrimary 
+                                    : const Color(0xFFCF4233),
                                 fontFamily: 'Roboto',
                                 fontWeight: FontWeight.w400,
                                 fontSize: fontSizeSmall,

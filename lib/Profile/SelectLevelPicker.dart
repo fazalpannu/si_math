@@ -3,19 +3,25 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:si_math/Profile/ProfileComplete.dart';
 import 'package:si_math/Widget/CardButton.dart';
 import 'package:si_math/Widget/PrimaryButton.dart';
+import 'package:si_math/theme/app_colors.dart';
 
 class SelectLevelpicker extends StatelessWidget {
   const SelectLevelpicker({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: isDark ? AppColors.darkScaffold : Colors.white,
         appBar: AppBar(
-          backgroundColor: Colors.white,
+          backgroundColor: isDark ? AppColors.darkSurface : Colors.white,
           elevation: 0,
           leading: IconButton(
-            icon: Icon(Icons.arrow_back, color: Colors.black),
+            icon: Icon(
+              Icons.arrow_back, 
+              color: isDark ? AppColors.darkOnSurface : Colors.black,
+            ),
             onPressed: () => Navigator.of(context).pop(),
           ),
         ),
@@ -24,27 +30,27 @@ class SelectLevelpicker extends StatelessWidget {
             child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  SizedBox(height: 30),
+                  const SizedBox(height: 30),
                   Text(
                     "Select you Level Picker",
                     style: TextStyle(
                       fontFamily: "Look Boys",
                       fontSize: 28,
                       fontWeight: FontWeight.w400,
-                      color: const Color(0xFFE65C4F),
+                      color: isDark ? AppColors.darkPrimary : const Color(0xFFE65C4F),
                     ),
                   ),
-                  SizedBox(height: 8),
+                  const SizedBox(height: 8),
                   Text(
                     "You want to as:",
                     textAlign: TextAlign.center,
-                    softWrap: true, // allow multiline
+                    softWrap: true,
                     style: GoogleFonts.montserratAlternates(
-                      fontSize: 16, // font-size: 16px
-                      fontWeight: FontWeight.w500, // font-weight: 500 (Medium)
-                      height: 1.0, // line-height: 100%
-                      letterSpacing: 0.0, // letter-spacing: 0%
-                      color: Color(0xFF686868), // text color (contrast with bg)
+                      fontSize: 16,
+                      fontWeight: FontWeight.w500,
+                      height: 1.0,
+                      letterSpacing: 0.0,
+                      color: isDark ? AppColors.darkOnSurfaceVariant : const Color(0xFF686868),
                     ),
                   ),
                   SizedBox(height: 80),
@@ -149,27 +155,27 @@ class SelectLevelpicker extends StatelessWidget {
                               Text(
                                 "Kumon method",
                                 textAlign: TextAlign.center,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontFamily: "Look Boys",
                                   fontWeight: FontWeight.w400,
                                   fontSize: 20,
                                   height: 1.0,
-                                  letterSpacing: 1.2, // 6% of 20px
-                                  color: Color(0xFF18181B),
+                                  letterSpacing: 1.2,
+                                  color: isDark ? AppColors.darkOnSurface : const Color(0xFF18181B),
                                 ),
                               ),
-                              SizedBox(
+                              const SizedBox(
                                 height: 8,
                               ),
                               Text(
                                 "The Kumon Method is a self-learning educational program that focuses on developing students' ability to learn independently through individualized, daily practic",
                                 textAlign: TextAlign.center,
                                 style: GoogleFonts.montserratAlternates(
-                                  fontWeight: FontWeight.w400, // Regular
+                                  fontWeight: FontWeight.w400,
                                   fontSize: 12,
-                                  height: 1.0, // line-height: 100%
-                                  letterSpacing: 0.72, // 6% of 12px
-                                  color: const Color(0xFF3F3F46), // text color
+                                  height: 1.0,
+                                  letterSpacing: 0.72,
+                                  color: isDark ? AppColors.darkOnSurfaceVariant : const Color(0xFF3F3F46),
                                 ),
                               )
                             ],

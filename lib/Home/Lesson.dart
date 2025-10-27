@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get_core/get_core.dart';
 import 'package:get/route_manager.dart';
 import 'package:si_math/Widget/PrimaryButton.dart';
+import 'package:si_math/theme/app_colors.dart';
 
 class LessonNavigator extends StatefulWidget {
   const LessonNavigator({Key? key}) : super(key: key);
@@ -15,8 +16,11 @@ class _LessonNavigatorState extends State<LessonNavigator> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Scaffold(
-      backgroundColor: const Color(0xFFFFFFFF),
+      backgroundColor:
+          isDark ? AppColors.darkScaffold : const Color(0xFFFFFFFF),
       body: Stack(
         children: [
           if (currentScreen == 0)
@@ -58,6 +62,8 @@ class LessonCompleteModal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Dialog(
       backgroundColor: Colors.transparent,
       child: Stack(
@@ -69,12 +75,17 @@ class LessonCompleteModal extends StatelessWidget {
             margin: const EdgeInsets.only(top: 60),
             padding: const EdgeInsets.fromLTRB(20, 80, 20, 24),
             decoration: BoxDecoration(
-              color: const Color(0xFFFFF9E6),
+              color: isDark ? AppColors.darkSurface : const Color(0xFFFFF9E6),
               borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: const Color(0xFFD4A574), width: 3),
+              border: Border.all(
+                  color:
+                      isDark ? AppColors.darkPrimary : const Color(0xFFD4A574),
+                  width: 3),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.brown.withOpacity(0.3),
+                  color: isDark
+                      ? Colors.black.withOpacity(0.5)
+                      : Colors.brown.withOpacity(0.3),
                   blurRadius: 20,
                   offset: const Offset(0, 10),
                 ),
@@ -83,12 +94,12 @@ class LessonCompleteModal extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text(
+                Text(
                   'Good job, Oliver!',
                   style: TextStyle(
                     fontSize: 26,
                     fontWeight: FontWeight.bold,
-                    color: Colors.black87,
+                    color: isDark ? AppColors.darkOnSurface : Colors.black87,
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -165,26 +176,32 @@ class LessonCompleteModal extends StatelessWidget {
                   width: double.infinity,
                   height: 56,
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: isDark ? AppColors.darkSurface : Colors.white,
                     borderRadius: BorderRadius.circular(16),
-                    border:
-                        Border.all(color: const Color(0xFFFFD54F), width: 2),
+                    border: Border.all(
+                        color: isDark
+                            ? AppColors.darkPrimary
+                            : const Color(0xFFFFD54F),
+                        width: 2),
                   ),
                   child: ElevatedButton(
                     onPressed: () {},
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.white,
+                      backgroundColor:
+                          isDark ? AppColors.darkSurface : Colors.white,
                       shadowColor: Colors.transparent,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(16),
                       ),
                     ),
-                    child: const Text(
+                    child: Text(
                       'Send report on whatsapp',
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFFFFC107),
+                        color: isDark
+                            ? AppColors.darkPrimary
+                            : const Color(0xFFFFC107),
                       ),
                     ),
                   ),
@@ -276,8 +293,11 @@ class _MultiplicationScreenState extends State<MultiplicationScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Scaffold(
-      backgroundColor: const Color(0xFFFFFFFF),
+      backgroundColor:
+          isDark ? AppColors.darkScaffold : const Color(0xFFFFFFFF),
       body: SafeArea(
         child: SingleChildScrollView(
           // ✅ prevents overflow
@@ -292,16 +312,21 @@ class _MultiplicationScreenState extends State<MultiplicationScreen> {
                         onTap: () {
                           Get.back();
                         },
-                        child: const Icon(Icons.arrow_back, size: 28)),
+                        child: Icon(
+                          Icons.arrow_back,
+                          size: 28,
+                          color:
+                              isDark ? AppColors.darkOnSurface : Colors.black,
+                        )),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Row(
                         children: [
-                          Expanded(child: _progress(true)),
+                          Expanded(child: _progress(true, isDark)),
                           const SizedBox(width: 8),
-                          Expanded(child: _progress(true)),
+                          Expanded(child: _progress(true, isDark)),
                           const SizedBox(width: 8),
-                          Expanded(child: _progress(true)),
+                          Expanded(child: _progress(true, isDark)),
                         ],
                       ),
                     ),
@@ -313,9 +338,9 @@ class _MultiplicationScreenState extends State<MultiplicationScreen> {
 
               const SizedBox(height: 32),
               // Questions
-              _questionBox('4 x 4 = 16'),
+              _questionBox('4 x 4 = 16', isDark),
               const SizedBox(height: 16),
-              _questionBox('3 x 4 = ?'),
+              _questionBox('3 x 4 = ?', isDark),
               const SizedBox(height: 32),
               // Character
               Image.network(
@@ -333,17 +358,17 @@ class _MultiplicationScreenState extends State<MultiplicationScreen> {
                   children: [
                     Row(
                       children: [
-                        _buildAnswerOption(23),
+                        _buildAnswerOption(23, isDark),
                         const SizedBox(width: 16),
-                        _buildAnswerOption(28),
+                        _buildAnswerOption(28, isDark),
                       ],
                     ),
                     const SizedBox(height: 16),
                     Row(
                       children: [
-                        _buildAnswerOption(12),
+                        _buildAnswerOption(12, isDark),
                         const SizedBox(width: 16),
-                        _buildAnswerOption(78),
+                        _buildAnswerOption(78, isDark),
                       ],
                     ),
                   ],
@@ -352,7 +377,8 @@ class _MultiplicationScreenState extends State<MultiplicationScreen> {
               const SizedBox(height: 24),
 
               // ✅ Show result (now visible!)
-              if (showResult) _resultBox(selectedAnswer == correctAnswer),
+              if (showResult)
+                _resultBox(selectedAnswer == correctAnswer, isDark),
               // Next Button
               Padding(
                 padding: const EdgeInsets.only(
@@ -367,19 +393,21 @@ class _MultiplicationScreenState extends State<MultiplicationScreen> {
     );
   }
 
-  Widget _progress(bool active) => Container(
+  Widget _progress(bool active, bool isDark) => Container(
         height: 8,
         decoration: BoxDecoration(
-          color: active ? const Color(0xFFE36254) : Colors.grey[300],
+          color: active
+              ? (isDark ? AppColors.darkPrimary : const Color(0xFFE36254))
+              : (isDark ? AppColors.darkSurfaceVariant : Colors.grey[300]),
           borderRadius: BorderRadius.circular(4),
         ),
       );
 
-  Widget _questionBox(String text) => Container(
+  Widget _questionBox(String text, bool isDark) => Container(
         margin: const EdgeInsets.symmetric(horizontal: 16),
         padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 24),
         decoration: BoxDecoration(
-          color: const Color(0xFFFF9B6B),
+          color: isDark ? AppColors.darkPrimary : const Color(0xFFFF9B6B),
           borderRadius: BorderRadius.circular(16),
         ),
         child: Text(
@@ -392,7 +420,7 @@ class _MultiplicationScreenState extends State<MultiplicationScreen> {
         ),
       );
 
-  Widget _buildAnswerOption(int number) {
+  Widget _buildAnswerOption(int number, bool isDark) {
     final isSelected = selectedAnswer == number;
     final isCorrect = number == correctAnswer;
     final showIncorrect = showResult && isSelected && !isCorrect;
@@ -412,11 +440,14 @@ class _MultiplicationScreenState extends State<MultiplicationScreen> {
                 ? const Color(0xFFD32F2F)
                 : (isSelected
                     ? selectedAnswer == correctAnswer
-                        ? Color(0xFF22C55E)
+                        ? const Color(0xFF22C55E)
                         : const Color(0xFFD32F2F)
-                    : Colors.white),
+                    : (isDark ? AppColors.darkSurface : Colors.white)),
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: Colors.grey[300]!, width: 2),
+            border: Border.all(
+                color:
+                    isDark ? AppColors.darkSurfaceVariant : Colors.grey[300]!,
+                width: 2),
           ),
           child: Center(
             child: Text(
@@ -425,8 +456,8 @@ class _MultiplicationScreenState extends State<MultiplicationScreen> {
                 fontSize: 28,
                 fontWeight: FontWeight.bold,
                 color: isSelected
-                    ? const Color.fromRGBO(255, 255, 255, 1)
-                    : Colors.black,
+                    ? Colors.white
+                    : (isDark ? AppColors.darkOnSurface : Colors.black),
               ),
             ),
           ),
@@ -436,7 +467,7 @@ class _MultiplicationScreenState extends State<MultiplicationScreen> {
   }
 
   // ✅ fixed (removed Expanded)
-  Widget _resultBox(bool correct) {
+  Widget _resultBox(bool correct, bool isDark) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16),
       padding: const EdgeInsets.all(16),
@@ -445,9 +476,9 @@ class _MultiplicationScreenState extends State<MultiplicationScreen> {
         color: correct
             ? const Color(0xFF22C55E).withValues(alpha: 0.2)
             : const Color(0xFFDC0D28).withValues(alpha: 0.2),
-        borderRadius: BorderRadius.only(
-          topLeft: const Radius.circular(16),
-          topRight: const Radius.circular(16),
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(16),
+          topRight: Radius.circular(16),
         ),
       ),
       child: Text(
@@ -456,7 +487,7 @@ class _MultiplicationScreenState extends State<MultiplicationScreen> {
         style: TextStyle(
           fontSize: 18,
           fontWeight: FontWeight.bold,
-          color: correct ? Color(0xFF22C55E) : const Color(0xFFD32F2F),
+          color: correct ? Color(0xFF22C55E) : Color(0xFFD32F2F),
         ),
       ),
     );
@@ -478,8 +509,11 @@ class _ShapeScreenState extends State<ShapeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Scaffold(
-      backgroundColor: const Color(0xFFFFFFFF),
+      backgroundColor:
+          isDark ? AppColors.darkScaffold : const Color(0xFFFFFFFF),
       body: SafeArea(
         child: SingleChildScrollView(
           // ✅ prevents overflow
@@ -494,16 +528,21 @@ class _ShapeScreenState extends State<ShapeScreen> {
                         onTap: () {
                           Get.back();
                         },
-                        child: const Icon(Icons.arrow_back, size: 28)),
+                        child: Icon(
+                          Icons.arrow_back,
+                          size: 28,
+                          color:
+                              isDark ? AppColors.darkOnSurface : Colors.black,
+                        )),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Row(
                         children: [
-                          Expanded(child: _progress(true)),
+                          Expanded(child: _progress(true, isDark)),
                           const SizedBox(width: 8),
-                          Expanded(child: _progress(true)),
+                          Expanded(child: _progress(true, isDark)),
                           const SizedBox(width: 8),
-                          Expanded(child: _progress(false)),
+                          Expanded(child: _progress(false, isDark)),
                         ],
                       ),
                     ),
@@ -519,11 +558,13 @@ class _ShapeScreenState extends State<ShapeScreen> {
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: 'Roboto',
-                    fontWeight: FontWeight.w500, // Medium weight
+                    fontWeight: FontWeight.w500,
                     fontSize: 17.05,
-                    height: 1.2, // 120% line height
-                    letterSpacing: 0, // 0px
-                    color: Color(0xFF000000), // text color: #000000
+                    height: 1.2,
+                    letterSpacing: 0,
+                    color: isDark
+                        ? AppColors.darkOnSurface
+                        : const Color(0xFF000000),
                   ),
                 ),
               ),
@@ -543,17 +584,17 @@ class _ShapeScreenState extends State<ShapeScreen> {
                   children: [
                     Row(
                       children: [
-                        _buildAnswerOption(23),
+                        _buildAnswerOption(23, isDark),
                         const SizedBox(width: 16),
-                        _buildAnswerOption(28),
+                        _buildAnswerOption(28, isDark),
                       ],
                     ),
                     const SizedBox(height: 16),
                     Row(
                       children: [
-                        _buildAnswerOption(8),
+                        _buildAnswerOption(8, isDark),
                         const SizedBox(width: 16),
-                        _buildAnswerOption(78),
+                        _buildAnswerOption(78, isDark),
                       ],
                     ),
                   ],
@@ -562,7 +603,8 @@ class _ShapeScreenState extends State<ShapeScreen> {
               const SizedBox(height: 24),
 
               // ✅ Show result (now visible!)
-              if (showResult) _resultBox(selectedAnswer == correctAnswer),
+              if (showResult)
+                _resultBox(selectedAnswer == correctAnswer, isDark),
               // Next Button
               Padding(
                 padding: const EdgeInsets.only(
@@ -577,19 +619,21 @@ class _ShapeScreenState extends State<ShapeScreen> {
     );
   }
 
-  Widget _progress(bool active) => Container(
+  Widget _progress(bool active, bool isDark) => Container(
         height: 8,
         decoration: BoxDecoration(
-          color: active ? const Color(0xFFE36254) : Colors.grey[300],
+          color: active
+              ? (isDark ? AppColors.darkPrimary : const Color(0xFFE36254))
+              : (isDark ? AppColors.darkSurfaceVariant : Colors.grey[300]),
           borderRadius: BorderRadius.circular(4),
         ),
       );
 
-  Widget _questionBox(String text) => Container(
+  Widget _questionBox(String text, bool isDark) => Container(
         margin: const EdgeInsets.symmetric(horizontal: 16),
         padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 24),
         decoration: BoxDecoration(
-          color: const Color(0xFFFF9B6B),
+          color: isDark ? AppColors.darkPrimary : const Color(0xFFFF9B6B),
           borderRadius: BorderRadius.circular(16),
         ),
         child: Text(
@@ -602,7 +646,7 @@ class _ShapeScreenState extends State<ShapeScreen> {
         ),
       );
 
-  Widget _buildAnswerOption(int number) {
+  Widget _buildAnswerOption(int number, bool isDark) {
     final isSelected = selectedAnswer == number;
     final isCorrect = number == correctAnswer;
     final showIncorrect = showResult && isSelected && !isCorrect;
@@ -622,11 +666,14 @@ class _ShapeScreenState extends State<ShapeScreen> {
                 ? const Color(0xFFD32F2F)
                 : (isSelected
                     ? selectedAnswer == correctAnswer
-                        ? Color(0xFF22C55E)
+                        ? const Color(0xFF22C55E)
                         : const Color(0xFFD32F2F)
-                    : Colors.white),
+                    : (isDark ? AppColors.darkSurface : Colors.white)),
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: Colors.grey[300]!, width: 2),
+            border: Border.all(
+                color:
+                    isDark ? AppColors.darkSurfaceVariant : Colors.grey[300]!,
+                width: 2),
           ),
           child: Center(
             child: Text(
@@ -635,8 +682,8 @@ class _ShapeScreenState extends State<ShapeScreen> {
                 fontSize: 28,
                 fontWeight: FontWeight.bold,
                 color: isSelected
-                    ? const Color.fromRGBO(255, 255, 255, 1)
-                    : Colors.black,
+                    ? Colors.white
+                    : (isDark ? AppColors.darkOnSurface : Colors.black),
               ),
             ),
           ),
@@ -646,7 +693,7 @@ class _ShapeScreenState extends State<ShapeScreen> {
   }
 
   // ✅ fixed (removed Expanded)
-  Widget _resultBox(bool correct) {
+  Widget _resultBox(bool correct, bool isDark) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16),
       padding: const EdgeInsets.all(16),
@@ -655,9 +702,9 @@ class _ShapeScreenState extends State<ShapeScreen> {
         color: correct
             ? const Color(0xFF22C55E).withValues(alpha: 0.2)
             : const Color(0xFFDC0D28).withValues(alpha: 0.2),
-        borderRadius: BorderRadius.only(
-          topLeft: const Radius.circular(16),
-          topRight: const Radius.circular(16),
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(16),
+          topRight: Radius.circular(16),
         ),
       ),
       child: Text(
@@ -666,7 +713,7 @@ class _ShapeScreenState extends State<ShapeScreen> {
         style: TextStyle(
           fontSize: 18,
           fontWeight: FontWeight.bold,
-          color: correct ? Color(0xFF22C55E) : const Color(0xFFD32F2F),
+          color: correct ? Color(0xFF22C55E) : Color(0xFFD32F2F),
         ),
       ),
     );
@@ -680,8 +727,11 @@ class CountingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Scaffold(
-      backgroundColor: const Color(0xFFFFFFFF),
+      backgroundColor:
+          isDark ? AppColors.darkScaffold : const Color(0xFFFFFFFF),
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -695,16 +745,20 @@ class CountingScreen extends StatelessWidget {
                       onTap: () {
                         Get.back();
                       },
-                      child: const Icon(Icons.arrow_back, size: 28)),
+                      child: Icon(
+                        Icons.arrow_back,
+                        size: 28,
+                        color: isDark ? AppColors.darkOnSurface : Colors.black,
+                      )),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Row(
                       children: [
-                        Expanded(child: _progress(true)),
+                        Expanded(child: _progress(true, isDark)),
                         const SizedBox(width: 8),
-                        Expanded(child: _progress(false)),
+                        Expanded(child: _progress(false, isDark)),
                         const SizedBox(width: 8),
-                        Expanded(child: _progress(false)),
+                        Expanded(child: _progress(false, isDark)),
                       ],
                     ),
                   ),
@@ -715,19 +769,26 @@ class CountingScreen extends StatelessWidget {
             // Progress
 
             const SizedBox(height: 24),
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.0),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0),
               child: Text(
                 'Count & fill the blank',
-                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                style: TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                  color: isDark ? AppColors.darkOnSurface : Colors.black,
+                ),
               ),
             ),
             const SizedBox(height: 8),
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.0),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0),
               child: Text(
                 'Connect each item from left column with the corresponding one on the right',
-                style: TextStyle(fontSize: 14, color: Colors.grey),
+                style: TextStyle(
+                  fontSize: 14,
+                  color: isDark ? AppColors.darkOnSurfaceVariant : Colors.grey,
+                ),
               ),
             ),
             const SizedBox(height: 24),
@@ -736,20 +797,21 @@ class CountingScreen extends StatelessWidget {
                 margin: const EdgeInsets.symmetric(horizontal: 16),
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF5F5F5),
+                  color:
+                      isDark ? AppColors.darkSurface : const Color(0xFFF5F5F5),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Column(
                   children: [
-                    _buildCountRow('🐿️🐿️🐿️🐿️', '4'),
+                    _buildCountRow('🐿️🐿️🐿️🐿️', '4', isDark),
                     const SizedBox(height: 20),
-                    _buildCountRow('🐝🐝', '2'),
+                    _buildCountRow('🐝🐝', '2', isDark),
                     const SizedBox(height: 20),
-                    _buildCountRow('💜💜💜', '3'),
+                    _buildCountRow('💜💜💜', '3', isDark),
                     const SizedBox(height: 20),
-                    _buildCountRow('✏️✏️✏️✏️', '3'),
+                    _buildCountRow('✏️✏️✏️✏️', '3', isDark),
                     const SizedBox(height: 20),
-                    _buildCountRow('🍎🍎🍎🍎🍎', '5'),
+                    _buildCountRow('🍎🍎🍎🍎🍎', '5', isDark),
                   ],
                 ),
               ),
@@ -764,15 +826,17 @@ class CountingScreen extends StatelessWidget {
     );
   }
 
-  Widget _progress(bool active) => Container(
+  Widget _progress(bool active, bool isDark) => Container(
         height: 8,
         decoration: BoxDecoration(
-          color: active ? const Color(0xFFFF8A80) : Colors.grey[300],
+          color: active
+              ? (isDark ? AppColors.darkPrimary : const Color(0xFFFF8A80))
+              : (isDark ? AppColors.darkSurfaceVariant : Colors.grey[300]),
           borderRadius: BorderRadius.circular(4),
         ),
       );
 
-  Widget _buildCountRow(String emojis, String number) {
+  Widget _buildCountRow(String emojis, String number, bool isDark) {
     return Row(
       children: [
         Expanded(
@@ -784,15 +848,16 @@ class CountingScreen extends StatelessWidget {
           child: Container(
             height: 60,
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: isDark ? AppColors.darkScaffold : Colors.white,
               borderRadius: BorderRadius.circular(12),
             ),
             child: Center(
               child: Text(
                 number,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.bold,
+                  color: isDark ? AppColors.darkOnSurface : Colors.black,
                 ),
               ),
             ),

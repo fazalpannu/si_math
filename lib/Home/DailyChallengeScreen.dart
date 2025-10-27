@@ -3,6 +3,7 @@ import 'package:get/get_core/get_core.dart';
 import 'package:get/route_manager.dart';
 import 'package:intl/intl.dart';
 import 'package:si_math/Widget/PrimaryButton.dart';
+import 'package:si_math/theme/app_colors.dart';
 
 class DailyChallengeScreen extends StatefulWidget {
   const DailyChallengeScreen({Key? key}) : super(key: key);
@@ -16,19 +17,26 @@ class _DailyChallengeScreenState extends State<DailyChallengeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return Scaffold(
       body: Container(
-        decoration: const BoxDecoration(
-          gradient: RadialGradient(
-            center: Alignment(0.0013 * 2 - 1,
-                0.5782 * 2 - 1), // Convert percentages to Alignment
-            radius: 0.4218, // Approximate size scale (42.18%)
-            colors: [
-              Color(0xFFEDC6B7), // Start color
-              Color(0xFFDB665A), // End color
-            ],
-            stops: [0.0, 1.0], // Explicit stops for clarity
-          ),
+        decoration: BoxDecoration(
+          gradient: isDark 
+              ? const LinearGradient(
+                  colors: [Color(0xFF1F1F1F), Color(0xFF2D2D2D)],
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                )
+              : const RadialGradient(
+                  center: Alignment(0.0013 * 2 - 1, 0.5782 * 2 - 1),
+                  radius: 0.4218,
+                  colors: [
+                    Color(0xFFEDC6B7),
+                    Color(0xFFDB665A),
+                  ],
+                  stops: [0.0, 1.0],
+                ),
         ),
         child: Column(
           children: [
@@ -41,26 +49,22 @@ class _DailyChallengeScreenState extends State<DailyChallengeScreen> {
                     Get.back();
                   },
                 ),
-                Spacer(
-                  flex: 1,
-                ),
-                Center(
+                const Spacer(flex: 1),
+                const Center(
                   child: Text(
                     'Daily Challenge',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontFamily: 'Look Boys',
                       fontSize: 24,
                       fontWeight: FontWeight.w400,
                       fontStyle: FontStyle.normal,
-                      height: 1.0, // 100%
-                      letterSpacing: 1.44, // 6% of 24px = 0.06 * 24 = 1.44
+                      height: 1.0,
+                      letterSpacing: 1.44,
                       color: Colors.white,
                     ),
                   ),
                 ),
-                Spacer(
-                  flex: 2,
-                ),
+                const Spacer(flex: 2),
               ],
             ),
             const SizedBox(height: 10),

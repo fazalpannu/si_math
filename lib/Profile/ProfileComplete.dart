@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:si_math/Profile/Home.dart';
 import 'package:si_math/Widget/PrimaryButton.dart';
-import 'package:flutter/material.dart';
 
 class ProfileComplete extends StatelessWidget {
   const ProfileComplete({super.key});

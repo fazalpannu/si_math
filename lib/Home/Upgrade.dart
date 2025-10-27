@@ -3,26 +3,39 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/route_manager.dart';
 import 'package:si_math/Payment/Payment.dart';
 import 'package:si_math/Widget/PrimaryButton.dart';
+import 'package:si_math/theme/app_colors.dart';
 
 class UpgradeScreen extends StatelessWidget {
   const UpgradeScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return Scaffold(
       body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topRight,
-            end: Alignment.bottomLeft,
-            colors: [
-              Color(0xFFFE781C), // #FE781C at 0%
-              Color(0xFFE3D41F), // #E3D41F at 100%
-            ],
-            transform: GradientRotation(
-                167.99 * (3.1415926535 / 180)), // Convert degrees to radians
-          ),
-        ),
+        decoration: isDark
+            ? const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topRight,
+                  end: Alignment.bottomLeft,
+                  colors: [
+                    Color(0xFF2D2D2D),
+                    Color(0xFF1F1F1F),
+                  ],
+                ),
+              )
+            : const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topRight,
+                  end: Alignment.bottomLeft,
+                  colors: [
+                    Color(0xFFFE781C),
+                    Color(0xFFE3D41F),
+                  ],
+                  transform: GradientRotation(167.99 * (3.1415926535 / 180)),
+                ),
+              ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -73,31 +86,32 @@ class UpgradeScreen extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 24),
               child: Container(
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: isDark ? AppColors.darkSurface : Colors.white,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 padding: const EdgeInsets.all(16),
                 child: Column(
                   children: [
-                    const Text(
+                    Text(
                       'YEARLY',
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 14,
+                        color: isDark ? AppColors.darkOnSurface : Colors.black,
                       ),
                     ),
                     const SizedBox(height: 4),
-                    const Text(
+                    Text(
                       '70% OFF',
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 12,
-                        color: Color(0xFFCB3D32),
+                        color: isDark ? AppColors.darkPrimary : const Color(0xFFCB3D32),
                       ),
                     ),
                     const SizedBox(height: 12),
                     Container(
-                      color: const Color(0xFFCB3D32),
+                      color: isDark ? AppColors.darkPrimary : const Color(0xFFCB3D32),
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       child: const Center(
                         child: Text(

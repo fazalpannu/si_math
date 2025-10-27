@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/route_manager.dart';
 import 'package:si_math/Home/Lesson.dart';
+import 'package:si_math/theme/app_colors.dart';
 
 class CourseOverviewScreen extends StatefulWidget {
   const CourseOverviewScreen({Key? key}) : super(key: key);
@@ -29,8 +30,10 @@ class _CourseOverviewScreenState extends State<CourseOverviewScreen>
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return Scaffold(
-      backgroundColor: Color(0xFFF9FBFF),
+      backgroundColor: isDark ? AppColors.darkScaffold : const Color(0xFFF9FBFF),
       body: SafeArea(
         child: Column(
           children: [
@@ -41,18 +44,20 @@ class _CourseOverviewScreenState extends State<CourseOverviewScreen>
                 children: [
                   GestureDetector(
                     onTap: () { Get.back();},
-                    child: const Icon(
+                    child: Icon(
                       Icons.arrow_back,
                       size: 28,
+                      color: isDark ? AppColors.darkOnSurface : Colors.black,
                     ),
                   ),
-                  const Expanded(
+                  Expanded(
                     child: Center(
                       child: Text(
                         'Course Overview',
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
+                          color: isDark ? AppColors.darkOnSurface : Colors.black,
                         ),
                       ),
                     ),
@@ -66,8 +71,9 @@ class _CourseOverviewScreenState extends State<CourseOverviewScreen>
                     child: Icon(
                       isFavorite ? Icons.favorite : Icons.favorite_border,
                       size: 28,
-                      color:
-                          isFavorite ? const Color(0xFFCF4233) : Colors.black,
+                      color: isFavorite 
+                          ? (isDark ? AppColors.darkPrimary : const Color(0xFFCF4233))
+                          : (isDark ? AppColors.darkOnSurface : Colors.black),
                     ),
                   ),
                 ],
@@ -125,11 +131,12 @@ class _CourseOverviewScreenState extends State<CourseOverviewScreen>
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
+                          Text(
                             'Addition for beginners',
                             style: TextStyle(
                               fontSize: 22,
                               fontWeight: FontWeight.bold,
+                              color: isDark ? AppColors.darkOnSurface : Colors.black,
                             ),
                           ),
                           const SizedBox(height: 8),
@@ -168,26 +175,26 @@ class _CourseOverviewScreenState extends State<CourseOverviewScreen>
                                   vertical: 6,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: Color(0xFFFDF4F3),
+                                  color: isDark ? AppColors.darkSurfaceVariant : const Color(0xFFFDF4F3),
                                   border: Border.all(
-                                    color: const Color(0xFFCF4233),
+                                    color: isDark ? AppColors.darkPrimary : const Color(0xFFCF4233),
                                   ),
                                   borderRadius: BorderRadius.circular(20),
                                 ),
                                 child: Row(
-                                  children: const [
-                                    Icon(
+                                  children: [
+                                    const Icon(
                                       Icons.star,
                                       size: 16,
                                       color: Color(0xFFFFA726),
                                     ),
-                                    SizedBox(width: 4),
+                                    const SizedBox(width: 4),
                                     Text(
                                       '4.9',
                                       style: TextStyle(
                                         fontSize: 14,
                                         fontWeight: FontWeight.bold,
-                                        color: Color(0xFFCF4233),
+                                        color: isDark ? AppColors.darkPrimary : const Color(0xFFCF4233),
                                       ),
                                     ),
                                   ],
@@ -205,13 +212,13 @@ class _CourseOverviewScreenState extends State<CourseOverviewScreen>
                       margin: const EdgeInsets.symmetric(horizontal: 16),
                       child: TabBar(
                         controller: _tabController,
-                        labelColor: const Color(0xFFCF4233),
-                        unselectedLabelColor: Colors.grey,
+                        labelColor: isDark ? AppColors.darkPrimary : const Color(0xFFCF4233),
+                        unselectedLabelColor: isDark ? AppColors.darkOnSurfaceVariant : Colors.grey,
                         labelStyle: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
                         ),
-                        indicatorColor: const Color(0xFFCF4233),
+                        indicatorColor: isDark ? AppColors.darkPrimary : const Color(0xFFCF4233),
                         indicatorWeight: 3,
                         tabs: const [
                           Tab(text: 'Lessons'),
@@ -285,6 +292,8 @@ class _CourseOverviewScreenState extends State<CourseOverviewScreen>
     bool isCompleted,
     bool isLocked,
   ) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return InkWell(
       onTap: () {
         // Get.to(() => const LessonNavigator());
@@ -292,11 +301,13 @@ class _CourseOverviewScreenState extends State<CourseOverviewScreen>
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: isDark ? AppColors.darkSurface : Colors.white,
           borderRadius: BorderRadius.circular(12),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.05),
+              color: isDark 
+                  ? Colors.black.withOpacity(0.3)
+                  : Colors.black.withOpacity(0.05),
               blurRadius: 10,
               offset: const Offset(0, 2),
             ),
@@ -308,12 +319,16 @@ class _CourseOverviewScreenState extends State<CourseOverviewScreen>
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: isLocked ? Colors.grey[200] : const Color(0xFFCF4233),
+                color: isLocked 
+                    ? (isDark ? AppColors.darkSurfaceVariant : Colors.grey[200])
+                    : (isDark ? AppColors.darkPrimary : const Color(0xFFCF4233)),
                 shape: BoxShape.circle,
               ),
               child: Icon(
                 Icons.play_arrow,
-                color: isLocked ? Colors.grey : Colors.white,
+                color: isLocked 
+                    ? (isDark ? AppColors.darkOnSurfaceVariant : Colors.grey)
+                    : Colors.white,
                 size: 24,
               ),
             ),
@@ -327,7 +342,9 @@ class _CourseOverviewScreenState extends State<CourseOverviewScreen>
                     style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w600,
-                      color: isLocked ? Colors.grey : Colors.black,
+                      color: isLocked 
+                          ? (isDark ? AppColors.darkOnSurfaceVariant : Colors.grey)
+                          : (isDark ? AppColors.darkOnSurface : Colors.black),
                     ),
                   ),
                   const SizedBox(height: 4),
@@ -335,7 +352,9 @@ class _CourseOverviewScreenState extends State<CourseOverviewScreen>
                     duration,
                     style: TextStyle(
                       fontSize: 13,
-                      color: isLocked ? Colors.grey[400] : Colors.grey,
+                      color: isLocked 
+                          ? (isDark ? AppColors.darkOnSurfaceVariant.withOpacity(0.5) : Colors.grey[400])
+                          : (isDark ? AppColors.darkOnSurfaceVariant : Colors.grey),
                     ),
                   ),
                 ],
@@ -343,7 +362,9 @@ class _CourseOverviewScreenState extends State<CourseOverviewScreen>
             ),
             Icon(
               Icons.chevron_right,
-              color: isLocked ? Colors.grey[300] : const Color(0xFFCF4233),
+              color: isLocked 
+                  ? (isDark ? AppColors.darkSurfaceVariant : Colors.grey[300])
+                  : (isDark ? AppColors.darkPrimary : const Color(0xFFCF4233)),
               size: 24,
             ),
           ],
@@ -353,33 +374,35 @@ class _CourseOverviewScreenState extends State<CourseOverviewScreen>
   }
 
   Widget _buildDescriptionTab() {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: const [
+        children: [
           Text(
               'This beginner-friendly addition course is specially designed for toddlers aged 2–3, turning early math learning into a fun and memorable experience. Instead of plain numbers, children will be introduced to counting and basic addition through cute and friendly child-face characters that feel like their new friends.',
               style: TextStyle(
                 fontFamily: 'Roboto',
-                fontWeight: FontWeight.w400, // Regular weight
+                fontWeight: FontWeight.w400,
                 fontStyle: FontStyle.normal,
                 fontSize: 16,
-                height: 1.0, // line-height: 100%
+                height: 1.0,
                 letterSpacing: 0.0,
-                color: Color(0xFF27272A),
+                color: isDark ? AppColors.darkOnSurface : const Color(0xFF27272A),
               )),
-          SizedBox(height: 16),
+          const SizedBox(height: 16),
           Text(
               'Each lesson is filled with colorful visuals, interactive activities, and playful stories that make learning feel like playtime. The engaging characters guide your child step-by-step, helping them understand foundational math concepts in a gentle, pressure-free way.',
               style: TextStyle(
                 fontFamily: 'Roboto',
-                fontWeight: FontWeight.w400, // Regular weight
+                fontWeight: FontWeight.w400,
                 fontStyle: FontStyle.normal,
                 fontSize: 16,
-                height: 1.0, // line-height: 100%
+                height: 1.0,
                 letterSpacing: 0.0,
-                color: Color(0xFF27272A),
+                color: isDark ? AppColors.darkOnSurface : const Color(0xFF27272A),
               )),
         ],
       ),

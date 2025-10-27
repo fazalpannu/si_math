@@ -8,6 +8,7 @@ import 'package:si_math/Auth/FirebaseAuth.dart';
 import 'package:si_math/Profile/Language.dart';
 import 'package:si_math/Widget/PrimaryButton.dart';
 import 'package:si_math/Widget/TextField.dart';
+import 'package:si_math/theme/app_colors.dart';
 
 class SignUp extends StatelessWidget {
   SignUp({super.key});
@@ -17,12 +18,14 @@ class SignUp extends StatelessWidget {
   // final FirebaseAuthService authService = FirebaseAuthService();
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return Scaffold(
-      resizeToAvoidBottomInset: true, // 👈 important
-      backgroundColor: const Color(0xFFE65C4F), // reddish background
+      resizeToAvoidBottomInset: true,
+      backgroundColor: isDark ? AppColors.darkPrimary : const Color(0xFFE65C4F),
       bottomNavigationBar: Container(
         height: 20,
-        color: Colors.white,
+        color: isDark ? AppColors.darkSurface : Colors.white,
       ),
       body: SafeArea(
         child: Column(
@@ -31,17 +34,17 @@ class SignUp extends StatelessWidget {
 
             // 🦊 Illustration / Image
             Image.asset(
-              "assets/mascot.png", // replace with your illustration
+              "assets/mascot.png",
             ),
-            // White rounded container
+            // Container
             Expanded(
               child: Container(
                 width: double.infinity,
                 margin: const EdgeInsets.only(top: 20),
                 padding: const EdgeInsets.all(24),
-                decoration: const BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.only(
+                decoration: BoxDecoration(
+                  color: isDark ? AppColors.darkSurface : Colors.white,
+                  borderRadius: const BorderRadius.only(
                     topLeft: Radius.circular(32),
                     topRight: Radius.circular(32),
                   ),
@@ -57,7 +60,7 @@ class SignUp extends StatelessWidget {
                           fontFamily: "Look Boys",
                           fontSize: 28,
                           fontWeight: FontWeight.w400,
-                          color: const Color(0xFFE65C4F),
+                          color: isDark ? AppColors.darkPrimary : const Color(0xFFE65C4F),
                         ),
                       ),
                     ),
@@ -68,7 +71,7 @@ class SignUp extends StatelessWidget {
                       style: GoogleFonts.firaSans(
                         fontSize: 22,
                         fontWeight: FontWeight.w500,
-                        color: const Color(0xFFE65C4F),
+                        color: isDark ? AppColors.darkPrimary : const Color(0xFFE65C4F),
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -84,7 +87,7 @@ class SignUp extends StatelessWidget {
                       style: GoogleFonts.firaSans(
                         fontSize: 22,
                         fontWeight: FontWeight.w500,
-                        color: const Color(0xFFE65C4F),
+                        color: isDark ? AppColors.darkPrimary : const Color(0xFFE65C4F),
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -101,7 +104,7 @@ class SignUp extends StatelessWidget {
                       style: GoogleFonts.firaSans(
                         fontSize: 22,
                         fontWeight: FontWeight.w500,
-                        color: const Color(0xFFE65C4F),
+                        color: isDark ? AppColors.darkPrimary : const Color(0xFFE65C4F),
                       ),
                     ),
                     const SizedBox(height: 4),

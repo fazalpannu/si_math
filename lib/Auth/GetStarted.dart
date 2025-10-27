@@ -10,6 +10,7 @@ import 'package:si_math/Auth/SignIn.dart';
 import 'package:si_math/Auth/SignUp.dart';
 import 'package:si_math/Profile/Home.dart';
 import 'package:si_math/Widget/Button.dart';
+import 'package:si_math/theme/app_colors.dart';
 
 class GetStarted extends StatelessWidget {
   GetStarted({super.key});
@@ -17,10 +18,13 @@ class GetStarted extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return Scaffold(
+        backgroundColor: isDark ? AppColors.darkScaffold : Colors.transparent,
         body: Stack(
       children: [
-        /// Background SVG
+        /// Background Image
         Positioned.fill(
           child: FittedBox(
               fit: BoxFit.cover, child: Image.asset('assets/getstart.png')),
@@ -42,7 +46,7 @@ class GetStarted extends StatelessWidget {
                   },
                   svgIconPath: 'assets/apple.svg',
                 ),
-                SizedBox(height: 20),
+                const SizedBox(height: 20),
                 CustomButton(
                   text: 'Continue with email',
                   onPressed: () async {
@@ -59,19 +63,15 @@ class GetStarted extends StatelessWidget {
                   },
                   svgIconPath: 'assets/mail.svg',
                 ),
-                SizedBox(height: 20),
+                const SizedBox(height: 20),
                 CustomButton(
                   text: 'Join using Facebook',
                   onPressed: () {
-                    // Navigator.push(
-                    //   context,
-                    //   MaterialPageRoute(builder: (context) => LoginScreen()),
-                    // );
                     Get.off(() => LoginScreen());
                   },
                   svgIconPath: 'assets/facebook.svg',
                 ),
-                SizedBox(height: 20),
+                const SizedBox(height: 20),
                 CustomButton(
                   text: 'Register with Phone Number',
                   onPressed: () async {
@@ -100,7 +100,7 @@ class GetStarted extends StatelessWidget {
                     fontSize: 14,
                     height: 1.0,
                     letterSpacing: 0.06 * 14,
-                    color: Color(0xFF616161),
+                    color: isDark ? AppColors.darkOnSurface : const Color(0xFF616161),
                   ),
                 ),
                 const SizedBox(height: 5),
@@ -118,10 +118,10 @@ class GetStarted extends StatelessWidget {
                       fontSize: 14,
                       height: 1.0,
                       letterSpacing: 0.06 * 14,
-                      color: Color(0xFFE36254),
+                      color: isDark ? AppColors.darkPrimary : const Color(0xFFE36254),
                       decoration: TextDecoration.underline,
                       decorationStyle: TextDecorationStyle.solid,
-                      decorationColor: Color(0xFFE36254),
+                      decorationColor: isDark ? AppColors.darkPrimary : const Color(0xFFE36254),
                       decorationThickness: 1.0,
                     ),
                   ),

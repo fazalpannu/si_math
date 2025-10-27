@@ -3,6 +3,7 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:si_math/Widget/PrimaryButton.dart';
+import 'package:si_math/theme/app_colors.dart';
 
 class ScreenNavigator extends StatefulWidget {
   const ScreenNavigator({Key? key}) : super(key: key);
@@ -57,8 +58,10 @@ class MainScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return Scaffold(
-      backgroundColor: Color(0xFFFFFFFF),
+      backgroundColor: isDark ? AppColors.darkScaffold : const Color(0xFFFFFFFF),
       body: SafeArea(
         child: Stack(
           children: [
@@ -73,9 +76,9 @@ class MainScreen extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 24),
                       child: GestureDetector(
                         onTap: () => Get.back(),
-                        child: const Icon(
+                        child: Icon(
                           Icons.arrow_back,
-                          color: Color(0xFF18181B),
+                          color: isDark ? AppColors.darkOnSurface : const Color(0xFF18181B),
                           size: 40,
                         ),
                       ),
@@ -106,7 +109,7 @@ class MainScreen extends StatelessWidget {
                   child: Container(
                     height: 56,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFCF4233),
+                      color: isDark ? AppColors.darkPrimary : const Color(0xFFCF4233),
                       borderRadius: BorderRadius.circular(28),
                     ),
                     child: Row(
@@ -118,7 +121,7 @@ class MainScreen extends StatelessWidget {
                               margin: const EdgeInsets.all(4),
                               decoration: BoxDecoration(
                                 color: !showTopicView
-                                    ? Colors.white
+                                    ? (isDark ? AppColors.darkSurface : Colors.white)
                                     : Colors.transparent,
                                 borderRadius: BorderRadius.circular(24),
                               ),
@@ -126,12 +129,12 @@ class MainScreen extends StatelessWidget {
                                 child: Text(
                                   'GRADES',
                                   style: GoogleFonts.nunito(
-                                    fontWeight: FontWeight.w900, // Black weight
+                                    fontWeight: FontWeight.w900,
                                     fontSize: 16.82,
-                                    height: 19.62 / 16.82, // ≈ 1.17
+                                    height: 19.62 / 16.82,
                                     letterSpacing: 0.02,
                                     color: !showTopicView
-                                        ? const Color(0xFFD84339)
+                                        ? (isDark ? AppColors.darkPrimary : const Color(0xFFD84339))
                                         : Colors.white,
                                   ),
                                 ),
@@ -146,7 +149,7 @@ class MainScreen extends StatelessWidget {
                               margin: const EdgeInsets.all(4),
                               decoration: BoxDecoration(
                                 color: showTopicView
-                                    ? Colors.white
+                                    ? (isDark ? AppColors.darkSurface : Colors.white)
                                     : Colors.transparent,
                                 borderRadius: BorderRadius.circular(24),
                               ),
@@ -154,12 +157,12 @@ class MainScreen extends StatelessWidget {
                                 child: Text(
                                   'TOPIC',
                                   style: GoogleFonts.nunito(
-                                    fontWeight: FontWeight.w900, // Black weight
+                                    fontWeight: FontWeight.w900,
                                     fontSize: 16.82,
-                                    height: 19.62 / 16.82, // ≈ 1.17
+                                    height: 19.62 / 16.82,
                                     letterSpacing: 0.02,
                                     color: showTopicView
-                                        ? const Color(0xFFD84339)
+                                        ? (isDark ? AppColors.darkPrimary : const Color(0xFFD84339))
                                         : Colors.white,
                                   ),
                                 ),
@@ -180,7 +183,7 @@ class MainScreen extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 20, vertical: 16),
                       decoration: BoxDecoration(
-                        color: Color(0xFFEDEDED),
+                        color: isDark ? AppColors.darkSurface : const Color(0xFFEDEDED),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Row(
@@ -189,20 +192,18 @@ class MainScreen extends StatelessWidget {
                           Text(
                             'KINDERGARTEN',
                             style: GoogleFonts.nunito(
-                              fontWeight: FontWeight.w900, // Black = 900
-                              fontStyle: FontStyle
-                                  .normal, // 'Black' refers to weight, not italic
+                              fontWeight: FontWeight.w900,
+                              fontStyle: FontStyle.normal,
                               fontSize: 16.82,
-                              height: 19.62 /
-                                  16.82, // ≈ 1.17, matches CSS line-height
-                              letterSpacing: 0.02, // 2% ≈ 0.02em visually
-                              color: const Color(0xFFCF4233), // #CF4233
+                              height: 19.62 / 16.82,
+                              letterSpacing: 0.02,
+                              color: isDark ? AppColors.darkPrimary : const Color(0xFFCF4233),
                             ),
                             textAlign: TextAlign.center,
                           ),
                           const SizedBox(width: 8),
                           Icon(Icons.keyboard_arrow_down,
-                              color: Color(0xFFD84339)),
+                              color: isDark ? AppColors.darkPrimary : const Color(0xFFD84339)),
                         ],
                       ),
                     ),
@@ -244,12 +245,16 @@ class MainScreen extends StatelessWidget {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: isDark ? AppColors.darkSurface : Colors.white,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: Colors.grey[300]!),
+                    border: Border.all(
+                      color: isDark ? AppColors.darkSurfaceVariant : Colors.grey[300]!
+                    ),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.1),
+                        color: isDark 
+                            ? Colors.black.withOpacity(0.3)
+                            : Colors.black.withOpacity(0.1),
                         blurRadius: 20,
                         offset: const Offset(0, 4),
                       ),
@@ -464,14 +469,22 @@ class _AdditionGameScreenState extends State<AdditionGameScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return Scaffold(
       body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            colors: [Color(0xFF1B4D3E), Color(0xFF2D5F4F)],
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-          ),
+        decoration: BoxDecoration(
+          gradient: isDark 
+              ? const LinearGradient(
+                  colors: [Color(0xFF1F1F1F), Color(0xFF2D2D2D)],
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                )
+              : const LinearGradient(
+                  colors: [Color(0xFF1B4D3E), Color(0xFF2D5F4F)],
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                ),
         ),
         child: SafeArea(
           child: Column(
@@ -669,6 +682,8 @@ class CompletionModal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return Dialog(
       backgroundColor: Colors.transparent,
       child: Stack(
@@ -679,19 +694,22 @@ class CompletionModal extends StatelessWidget {
             margin: const EdgeInsets.only(top: 60),
             padding: const EdgeInsets.fromLTRB(20, 80, 20, 24),
             decoration: BoxDecoration(
-              color: const Color(0xFFFFF9E6),
+              color: isDark ? AppColors.darkSurface : const Color(0xFFFFF9E6),
               borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: const Color(0xFFD4A574), width: 3),
+              border: Border.all(
+                color: isDark ? AppColors.darkPrimary : const Color(0xFFD4A574), 
+                width: 3
+              ),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text(
+                Text(
                   'Good job, Oliver!',
                   style: TextStyle(
                     fontSize: 26,
                     fontWeight: FontWeight.bold,
-                    color: Colors.black87,
+                    color: isDark ? AppColors.darkOnSurface : Colors.black87,
                   ),
                 ),
                 const SizedBox(height: 16),

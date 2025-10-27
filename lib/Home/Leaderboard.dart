@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:si_math/theme/app_colors.dart';
 
 class LeaderboardScreen extends StatelessWidget {
   const LeaderboardScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     final List<LeaderboardUser> users = [
       LeaderboardUser(
         rank: 1,
@@ -65,16 +68,25 @@ class LeaderboardScreen extends StatelessWidget {
 
     return Scaffold(
       body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFFE69B7F),
-              Color(0xFFFFF3EF),
-            ],
-            stops: [0.0, 0.9322], // Optional, but matches the 93.22%
-          ),
+        decoration: BoxDecoration(
+          gradient: isDark
+              ? const LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Color(0xFF1F1F1F),
+                    Color(0xFF2D2D2D),
+                  ],
+                )
+              : const LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Color(0xFFE69B7F),
+                    Color(0xFFFFF3EF),
+                  ],
+                  stops: [0.0, 0.9322],
+                ),
         ),
         child: Column(
           children: [
@@ -83,10 +95,6 @@ class LeaderboardScreen extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Row(
                 children: [
-                  // IconButton(
-                  //   icon: const Icon(Icons.arrow_back, color: Colors.white),
-                  //   onPressed: () {},
-                  // ),
                   const Expanded(
                     child: Text(
                       'LEADERBOARD',
@@ -96,9 +104,9 @@ class LeaderboardScreen extends StatelessWidget {
                         fontSize: 24.0,
                         fontWeight: FontWeight.w400,
                         fontStyle: FontStyle.normal,
-                        height: 1.0, // 100% line height
-                        letterSpacing: 1.44, // 6% of 24px
-                        color: Color(0xFFFFFFFF), // or any color you need
+                        height: 1.0,
+                        letterSpacing: 1.44,
+                        color: Color(0xFFFFFFFF),
                       ),
                     ),
                   ),
@@ -110,7 +118,7 @@ class LeaderboardScreen extends StatelessWidget {
             Container(
               margin: const EdgeInsets.symmetric(horizontal: 16),
               decoration: BoxDecoration(
-                color: Colors.orange[400],
+                color: isDark ? AppColors.darkPrimary : Colors.orange[400],
                 borderRadius: const BorderRadius.only(
                   topLeft: Radius.circular(20),
                   topRight: Radius.circular(20),
@@ -140,8 +148,8 @@ class LeaderboardScreen extends StatelessWidget {
                       'Competition of the Week',
                       style: GoogleFonts.montserratAlternates(
                         fontSize: 20.0,
-                        fontWeight: FontWeight.w800, // ExtraBold
-                        height: 1.0, // 100% line height
+                        fontWeight: FontWeight.w800,
+                        height: 1.0,
                         letterSpacing: 0.0,
                         color: Colors.white,
                       ),
@@ -153,9 +161,9 @@ class LeaderboardScreen extends StatelessWidget {
             Expanded(
               child: Container(
                 margin: const EdgeInsets.symmetric(horizontal: 16),
-                decoration: const BoxDecoration(
-                  color: Color(0xFFB53D32),
-                  borderRadius: BorderRadius.only(
+                decoration: BoxDecoration(
+                  color: isDark ? AppColors.darkSurface : const Color(0xFFB53D32),
+                  borderRadius: const BorderRadius.only(
                     bottomLeft: Radius.circular(20),
                     bottomRight: Radius.circular(20),
                   ),
@@ -199,25 +207,40 @@ class LeaderboardCard extends StatelessWidget {
     required this.user,
   }) : super(key: key);
 
-  Color _getCardColor() {
-    switch (user.rank) {
-      case 1:
-        return Colors.yellow[200]!;
-      case 2:
-        return Colors.blue[200]!;
-      case 3:
-        return Colors.orange[200]!;
-      default:
-        return Colors.white;
+  Color _getCardColor(bool isDark) {
+    if (isDark) {
+      switch (user.rank) {
+        case 1:
+          return AppColors.darkPrimary.withOpacity(0.3);
+        case 2:
+          return Colors.blue[900]!.withOpacity(0.3);
+        case 3:
+          return Colors.orange[900]!.withOpacity(0.3);
+        default:
+          return AppColors.darkSurfaceVariant;
+      }
+    } else {
+      switch (user.rank) {
+        case 1:
+          return Colors.yellow[200]!;
+        case 2:
+          return Colors.blue[200]!;
+        case 3:
+          return Colors.orange[200]!;
+        default:
+          return Colors.white;
+      }
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 6),
       decoration: BoxDecoration(
-        color: _getCardColor(),
+        color: _getCardColor(isDark),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Padding(
@@ -228,7 +251,7 @@ class LeaderboardCard extends StatelessWidget {
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: Colors.grey[300],
+                color: isDark ? AppColors.darkSurface : Colors.grey[300],
                 shape: BoxShape.circle,
               ),
               child: Center(
@@ -236,11 +259,11 @@ class LeaderboardCard extends StatelessWidget {
                   user.rank.toString(),
                   style: GoogleFonts.luckiestGuy(
                     fontSize: 16.0,
-                    fontWeight: FontWeight.w400, // Regular
+                    fontWeight: FontWeight.w400,
                     fontStyle: FontStyle.normal,
-                    height: 1.0, // 100% line height
+                    height: 1.0,
                     letterSpacing: 0.0,
-                    color: Color(0xFF323232),
+                    color: isDark ? AppColors.darkOnSurface : const Color(0xFF323232),
                   ),
                 ),
               ),
@@ -250,7 +273,7 @@ class LeaderboardCard extends StatelessWidget {
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: Colors.grey[400],
+                color: isDark ? AppColors.darkPrimary : Colors.grey[400],
                 shape: BoxShape.circle,
               ),
               child: const Icon(Icons.person, color: Colors.white),
@@ -268,14 +291,14 @@ class LeaderboardCard extends StatelessWidget {
                       fontStyle: FontStyle.normal,
                       height: 1.0,
                       letterSpacing: 0.0,
-                      color: Color(0xFFA94337),
+                      color: isDark ? AppColors.darkOnSurface : const Color(0xFFA94337),
                     ),
                   ),
                   Text(
                     'LVL ${user.level}',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
-                      color: Colors.grey,
+                      color: isDark ? AppColors.darkOnSurfaceVariant : Colors.grey,
                     ),
                   ),
                 ],

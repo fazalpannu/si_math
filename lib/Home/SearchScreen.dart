@@ -4,6 +4,7 @@ import 'package:get/route_manager.dart';
 import 'package:si_math/Home/CourseOverview.dart';
 import 'package:si_math/Home/KuMath.dart';
 import 'package:si_math/Widget/InviteFriend.dart';
+import 'package:si_math/theme/app_colors.dart';
 
 class SearchScreen extends StatefulWidget {
   const SearchScreen({Key? key}) : super(key: key);
@@ -18,8 +19,10 @@ class _SearchScreenState extends State<SearchScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return Scaffold(
-      backgroundColor: const Color(0xFFFF9FBFF),
+      backgroundColor: isDark ? AppColors.darkScaffold : const Color(0xFFFFFFFF),
       body: SafeArea(
         child: Column(
           children: [
@@ -32,27 +35,30 @@ class _SearchScreenState extends State<SearchScreen> {
                     onTap: () {
                       Get.back();
                     },
-                    child: const Icon(
+                    child: Icon(
                       Icons.arrow_back,
                       size: 28,
+                      color: isDark ? AppColors.darkOnSurface : Colors.black,
                     ),
                   ),
-                  const Expanded(
+                  Expanded(
                     child: Center(
                       child: Text(
                         'Search',
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
+                          color: isDark ? AppColors.darkOnSurface : Colors.black,
                         ),
                       ),
                     ),
                   ),
                   GestureDetector(
                     onTap: () {},
-                    child: const Icon(
+                    child: Icon(
                       Icons.settings_outlined,
                       size: 28,
+                      color: isDark ? AppColors.darkOnSurface : Colors.black,
                     ),
                   ),
                 ],
@@ -68,25 +74,33 @@ class _SearchScreenState extends State<SearchScreen> {
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: isDark ? AppColors.darkSurface : Colors.white,
                         borderRadius: BorderRadius.circular(12),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.05),
+                            color: isDark 
+                                ? Colors.black.withOpacity(0.3)
+                                : Colors.black.withOpacity(0.05),
                             blurRadius: 10,
                             offset: const Offset(0, 2),
                           ),
                         ],
                       ),
-                      child: const TextField(
+                      child: TextField(
+                        style: TextStyle(
+                          color: isDark ? AppColors.darkOnSurface : Colors.black,
+                        ),
                         decoration: InputDecoration(
                           hintText: 'Search now...',
                           hintStyle: TextStyle(
-                            color: Colors.grey,
+                            color: isDark ? AppColors.darkOnSurfaceVariant : Colors.grey,
                             fontSize: 14,
                           ),
                           border: InputBorder.none,
-                          icon: Icon(Icons.search, color: Colors.grey),
+                          icon: Icon(
+                            Icons.search, 
+                            color: isDark ? AppColors.darkOnSurfaceVariant : Colors.grey,
+                          ),
                         ),
                       ),
                     ),
@@ -95,7 +109,7 @@ class _SearchScreenState extends State<SearchScreen> {
                   Container(
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFCF4233),
+                      color: isDark ? AppColors.darkPrimary : const Color(0xFFCF4233),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: const Icon(
@@ -134,14 +148,9 @@ class _SearchScreenState extends State<SearchScreen> {
                         ),
                         decoration: BoxDecoration(
                           color: isSelected
-                              ? Color(0xFFFDF4F3)
+                              ? (isDark ? AppColors.darkSurfaceVariant : const Color(0xFFFDF4F3))
                               : Colors.transparent,
                           borderRadius: BorderRadius.circular(20),
-                          // border: Border.all(
-                          //   color: isSelected
-                          //       ? Color(0xFFCF4233)
-                          //       : Colors.grey[300]!,
-                          // ),
                         ),
                         child: Row(
                           children: [
@@ -149,8 +158,8 @@ class _SearchScreenState extends State<SearchScreen> {
                               tag,
                               style: TextStyle(
                                 color: isSelected
-                                    ? Color(0xFFCF4233)
-                                    : Colors.grey,
+                                    ? (isDark ? AppColors.darkPrimary : const Color(0xFFCF4233))
+                                    : (isDark ? AppColors.darkOnSurfaceVariant : Colors.grey),
                                 fontWeight: isSelected
                                     ? FontWeight.w500
                                     : FontWeight.normal,
@@ -158,10 +167,10 @@ class _SearchScreenState extends State<SearchScreen> {
                             ),
                             if (isSelected) ...[
                               const SizedBox(width: 8),
-                              const Icon(
+                              Icon(
                                 Icons.close,
                                 size: 16,
-                                color: Color(0xFFCF4233),
+                                color: isDark ? AppColors.darkPrimary : const Color(0xFFCF4233),
                               ),
                             ],
                           ],
@@ -237,18 +246,24 @@ class _SearchScreenState extends State<SearchScreen> {
     bool isHighlighted,
     bool isFavorite,
   ) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return InkWell(
       onTap: () {
         // Handle card tap
-        Get.to(() => CourseOverviewScreen());
+        Get.to(() => const CourseOverviewScreen());
       },
       child: Container(
         decoration: BoxDecoration(
-          color: isHighlighted ? const Color(0xFFCF4233) : Colors.white,
+          color: isHighlighted 
+              ? (isDark ? AppColors.darkPrimary : const Color(0xFFCF4233))
+              : (isDark ? AppColors.darkSurface : Colors.white),
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.05),
+              color: isDark 
+                  ? Colors.black.withOpacity(0.3)
+                  : Colors.black.withOpacity(0.05),
               blurRadius: 10,
               offset: const Offset(0, 2),
             ),
@@ -286,7 +301,9 @@ class _SearchScreenState extends State<SearchScreen> {
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
-                        color: isHighlighted ? Colors.white : Colors.black,
+                        color: isHighlighted 
+                            ? Colors.white 
+                            : (isDark ? AppColors.darkOnSurface : Colors.black),
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -296,7 +313,7 @@ class _SearchScreenState extends State<SearchScreen> {
                         fontSize: 12,
                         color: isHighlighted
                             ? Colors.white.withOpacity(0.9)
-                            : Colors.grey,
+                            : (isDark ? AppColors.darkOnSurfaceVariant : Colors.grey),
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -315,8 +332,9 @@ class _SearchScreenState extends State<SearchScreen> {
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w500,
-                            color:
-                                isHighlighted ? Colors.white : Colors.black87,
+                            color: isHighlighted 
+                                ? Colors.white 
+                                : (isDark ? AppColors.darkOnSurface : Colors.black87),
                           ),
                         ),
                         const SizedBox(width: 4),
@@ -350,14 +368,14 @@ class _SearchScreenState extends State<SearchScreen> {
                 decoration: BoxDecoration(
                   color: isHighlighted
                       ? Colors.white.withOpacity(0.2)
-                      : Colors.grey[100],
+                      : (isDark ? AppColors.darkSurfaceVariant : Colors.grey[100]),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
                   isFavorite ? Icons.favorite : Icons.favorite_border,
                   color: isFavorite
                       ? (isHighlighted ? Colors.white : const Color(0xFFFF6B6B))
-                      : (isHighlighted ? Colors.white : Colors.grey),
+                      : (isHighlighted ? Colors.white : (isDark ? AppColors.darkOnSurfaceVariant : Colors.grey)),
                   size: 20,
                 ),
               ),

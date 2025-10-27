@@ -2,17 +2,23 @@ import 'package:flutter/material.dart';
 import 'package:get/get_core/get_core.dart';
 import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:si_math/theme/app_colors.dart';
 
 class LetsDoAffiliateScreen extends StatelessWidget {
   const LetsDoAffiliateScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return Scaffold(
-      backgroundColor: Color(0xFFFFFFFF),
+      backgroundColor: isDark ? AppColors.darkScaffold : const Color(0xFFFFFFFF),
       appBar: AppBar(
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black87),
+          icon: Icon(
+            Icons.arrow_back, 
+            color: isDark ? AppColors.darkOnSurface : Colors.black87,
+          ),
           onPressed: () {
             Get.back();
           },
@@ -24,11 +30,11 @@ class LetsDoAffiliateScreen extends StatelessWidget {
             fontSize: 25.49,
             height: 32.77 / 25.49,
             letterSpacing: 0.09,
-            color: Color(0xFF27272A),
+            color: isDark ? AppColors.darkOnSurface : const Color(0xFF27272A),
           ),
         ),
         centerTitle: true,
-        backgroundColor: Colors.white,
+        backgroundColor: isDark ? AppColors.darkSurface : Colors.white,
         elevation: 0,
       ),
       body: ListView(
@@ -53,9 +59,12 @@ class LetsDoAffiliateScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 30),
-          const Text(
+          Text(
             'Your Referral Code',
-            style: TextStyle(fontSize: 14, color: Colors.grey),
+            style: TextStyle(
+              fontSize: 14, 
+              color: isDark ? AppColors.darkOnSurfaceVariant : Colors.grey,
+            ),
           ),
           const SizedBox(height: 12),
           Row(
@@ -63,17 +72,20 @@ class LetsDoAffiliateScreen extends StatelessWidget {
               Expanded(
                 child: Container(
                   decoration: BoxDecoration(
-                    border: Border.all(color: Colors.grey[300]!),
+                    border: Border.all(
+                      color: isDark ? AppColors.darkSurfaceVariant : Colors.grey[300]!,
+                    ),
                     borderRadius: BorderRadius.circular(8),
+                    color: isDark ? AppColors.darkSurface : Colors.transparent,
                   ),
                   padding: const EdgeInsets.symmetric(vertical: 12),
-                  child: const Center(
+                  child: Center(
                     child: Text(
                       'RTGU6456',
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFFCB3D32),
+                        color: isDark ? AppColors.darkPrimary : const Color(0xFFCB3D32),
                       ),
                     ),
                   ),
@@ -82,7 +94,7 @@ class LetsDoAffiliateScreen extends StatelessWidget {
               const SizedBox(width: 12),
               Container(
                 decoration: BoxDecoration(
-                  color: const Color(0xFFCB3D32),
+                  color: isDark ? AppColors.darkPrimary : const Color(0xFFCB3D32),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: IconButton(
@@ -117,7 +129,7 @@ class LetsDoAffiliateScreen extends StatelessWidget {
           const SizedBox(height: 20),
           Container(
             decoration: BoxDecoration(
-              color: const Color(0xFFFFE5DC),
+              color: isDark ? AppColors.darkSurface : const Color(0xFFFFE5DC),
               borderRadius: BorderRadius.circular(12),
             ),
             padding: const EdgeInsets.all(16),
@@ -177,9 +189,12 @@ class LetsDoAffiliateScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 24),
-          const Text(
+          Text(
             'Share Via',
-            style: TextStyle(fontSize: 14, color: Colors.grey),
+            style: TextStyle(
+              fontSize: 14, 
+              color: isDark ? AppColors.darkOnSurfaceVariant : Colors.grey,
+            ),
           ),
           const SizedBox(height: 12),
           Row(

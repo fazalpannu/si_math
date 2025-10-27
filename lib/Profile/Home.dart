@@ -7,6 +7,7 @@ import 'package:si_math/Profile/ProfileScreen.dart';
 import 'package:si_math/Profile/Setting.dart';
 import 'package:si_math/Widget/CustomBottomBar.dart';
 import 'package:si_math/chat/chat.dart';
+import 'package:si_math/theme/app_colors.dart';
 
 class HomeScreen extends StatefulWidget {
   @override
@@ -38,9 +39,11 @@ class _HomeScreen extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return SafeArea(
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: isDark ? AppColors.darkScaffold : Colors.white,
         body: _getScreen(),
         bottomNavigationBar: CustomBottomNavBar(
           currentIndex: _selectedIndex,

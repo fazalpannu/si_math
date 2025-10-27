@@ -3,14 +3,17 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/route_manager.dart';
 import 'package:si_math/Profile/Profile.dart';
 import 'package:si_math/Profile/Setting.dart';
+import 'package:si_math/theme/app_colors.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return Scaffold(
-      backgroundColor: Color(0xFFFFFFFF),
+      backgroundColor: isDark ? AppColors.darkScaffold : const Color(0xFFFFFFFF),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -18,7 +21,7 @@ class ProfileScreen extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Spacer(),
+              const Spacer(),
               Center(
                 child: Stack(
                   children: [
@@ -26,17 +29,21 @@ class ProfileScreen extends StatelessWidget {
                       width: 100,
                       height: 100,
                       decoration: BoxDecoration(
-                        color: Colors.grey[300],
+                        color: isDark ? AppColors.darkSurfaceVariant : Colors.grey[300],
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(Icons.person, size: 60),
+                      child: Icon(
+                        Icons.person, 
+                        size: 60,
+                        color: isDark ? AppColors.darkOnSurfaceVariant : Colors.grey[600],
+                      ),
                     ),
                     Positioned(
                       bottom: 0,
                       right: 0,
                       child: Container(
                         decoration: BoxDecoration(
-                          color: const Color(0xFFCB3D32),
+                          color: isDark ? AppColors.darkPrimary : const Color(0xFFCB3D32),
                           shape: BoxShape.circle,
                         ),
                         padding: const EdgeInsets.all(4),
@@ -47,10 +54,10 @@ class ProfileScreen extends StatelessWidget {
                   ],
                 ),
               ),
-              Spacer(),
+              const Spacer(),
               InkWell(
                   onTap: () {
-                    Get.to(() => SettingsScreen());
+                    Get.to(() => const SettingsScreen());
                   },
                   child: Image.asset('assets/setting.png')),
             ],
@@ -60,18 +67,17 @@ class ProfileScreen extends StatelessWidget {
             padding: const EdgeInsets.only(right: 50),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: const [
+              children: [
                 Text(
                   'Lisa',
                   style: TextStyle(
                     fontFamily: 'MontserratAlternates',
                     fontSize: 30,
-                    fontWeight: FontWeight.w700, // or FontWeight.bold
-                    fontStyle: FontStyle.normal, // Only use italic if needed
-                    height: 1.0, // line-height = 100% → height = 1.0
+                    fontWeight: FontWeight.w700,
+                    fontStyle: FontStyle.normal,
+                    height: 1.0,
                     letterSpacing: 0.0,
-                    color: Color(
-                        0xFF27272A), // or use a Theme color if using var(--Neutral-On-Surface)
+                    color: isDark ? AppColors.darkOnSurface : const Color(0xFF27272A),
                   ),
                 ),
               ],
@@ -89,16 +95,16 @@ class ProfileScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 6),
-          const Text(
+          Text(
             'Your Statistics',
             style: TextStyle(
               fontFamily: 'MontserratAlternates',
               fontSize: 20.0,
-              fontWeight: FontWeight.w700, // 700 = bold
-              fontStyle: FontStyle.normal, // "Bold" is not a valid fontStyle
-              height: 1.2745, // 25.49px line-height / 20px font-size = 1.2745
-              letterSpacing: 0.09, // In Flutter: unit is in logical pixels
-              color: Colors.black, // Add this if color is defined
+              fontWeight: FontWeight.w700,
+              fontStyle: FontStyle.normal,
+              height: 1.2745,
+              letterSpacing: 0.09,
+              color: isDark ? AppColors.darkOnSurface : Colors.black,
             ),
           ),
           const SizedBox(height: 12),
@@ -136,16 +142,16 @@ class ProfileScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 24),
-          const Text(
+          Text(
             'XP Badge',
             style: TextStyle(
               fontFamily: 'MontserratAlternates',
               fontSize: 20.0,
-              fontWeight: FontWeight.w700, // 700 = bold
-              fontStyle: FontStyle.normal, // "Bold" is not a valid fontStyle
-              height: 1.2745, // 25.49px line-height / 20px font-size = 1.2745
-              letterSpacing: 0.09, // In Flutter: unit is in logical pixels
-              color: Colors.black, // Add this if color is defined
+              fontWeight: FontWeight.w700,
+              fontStyle: FontStyle.normal,
+              height: 1.2745,
+              letterSpacing: 0.09,
+              color: isDark ? AppColors.darkOnSurface : Colors.black,
             ),
           ),
           const SizedBox(height: 12),
@@ -205,9 +211,11 @@ class StatCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return Container(
       decoration: BoxDecoration(
-        color: bgColor,
+        color: isDark ? AppColors.darkSurface : bgColor,
         borderRadius: BorderRadius.circular(12),
       ),
       padding: const EdgeInsets.all(12),
@@ -218,15 +226,19 @@ class StatCard extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             title,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.bold,
+              color: isDark ? AppColors.darkOnSurface : Colors.black,
             ),
           ),
           Text(
             subtitle,
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 12),
+            style: TextStyle(
+              fontSize: 12,
+              color: isDark ? AppColors.darkOnSurfaceVariant : Colors.black87,
+            ),
           ),
         ],
       ),

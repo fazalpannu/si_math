@@ -2,47 +2,57 @@ import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:si_math/theme/app_colors.dart';
 
 class ReportCardScreen extends StatelessWidget {
   const ReportCardScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return Scaffold(
       body: Container(
         decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Color(0xFF8B3A2C), Color(0xFFB84A3A)],
-          ),
+          gradient: isDark
+              ? const LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Color(0xFF1F1F1F), Color(0xFF2D2D2D)],
+                )
+              : const LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Color(0xFF8B3A2C), Color(0xFFB84A3A)],
+                ),
         ),
         child: Stack(
           children: [
             // Confetti background effect
-            Positioned(
-              top: 30,
-              left: 0,
-              right: 0,
-              child: Opacity(
-                opacity: 0.3,
-                child: Wrap(
-                  spacing: 20,
-                  runSpacing: 20,
-                  children: List.generate(
-                    20,
-                    (index) => Text(
-                      index % 3 == 0
-                          ? '🎉'
-                          : index % 3 == 1
-                              ? '✨'
-                              : '🎊',
-                      style: const TextStyle(fontSize: 24),
+            if (!isDark)
+              Positioned(
+                top: 30,
+                left: 0,
+                right: 0,
+                child: Opacity(
+                  opacity: 0.3,
+                  child: Wrap(
+                    spacing: 20,
+                    runSpacing: 20,
+                    children: List.generate(
+                      20,
+                      (index) => Text(
+                        index % 3 == 0
+                            ? '🎉'
+                            : index % 3 == 1
+                                ? '✨'
+                                : '🎊',
+                        style: const TextStyle(fontSize: 24),
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
             Column(
               children: [
                 const SizedBox(height: 60),
@@ -62,11 +72,11 @@ class ReportCardScreen extends StatelessWidget {
                           'Report Card',
                           textAlign: TextAlign.center,
                           style: GoogleFonts.montserratAlternates(
-                            color: const Color(0xFFFFFFFF), // #000000
-                            fontWeight: FontWeight.w700, // Bold (700)
-                            fontSize: 16, // 16px
-                            height: 1.0, // line-height: 100%
-                            letterSpacing: 0, // 0px
+                            color: const Color(0xFFFFFFFF),
+                            fontWeight: FontWeight.w700,
+                            fontSize: 16,
+                            height: 1.0,
+                            letterSpacing: 0,
                           ),
                         ),
                       ),
@@ -101,9 +111,9 @@ class ReportCardScreen extends StatelessWidget {
                 const SizedBox(height: 40),
                 Expanded(
                   child: Container(
-                    decoration: const BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.only(
+                    decoration: BoxDecoration(
+                      color: isDark ? AppColors.darkSurface : Colors.white,
+                      borderRadius: const BorderRadius.only(
                         topLeft: Radius.circular(30),
                         topRight: Radius.circular(30),
                       ),
@@ -117,11 +127,11 @@ class ReportCardScreen extends StatelessWidget {
                             child: Text(
                               'Total',
                               style: GoogleFonts.montserratAlternates(
-                                color: const Color(0xFF000000), // #000000
-                                fontWeight: FontWeight.w700, // Bold (700)
-                                fontSize: 16, // 16px
-                                height: 1.0, // line-height: 100%
-                                letterSpacing: 0, // 0px
+                                color: isDark ? AppColors.darkOnSurface : const Color(0xFF000000),
+                                fontWeight: FontWeight.w700,
+                                fontSize: 16,
+                                height: 1.0,
+                                letterSpacing: 0,
                               ),
                             ),
                           ),
@@ -130,7 +140,7 @@ class ReportCardScreen extends StatelessWidget {
                             padding: const EdgeInsets.symmetric(horizontal: 16),
                             child: Container(
                               decoration: BoxDecoration(
-                                color: const Color(0xFFFFF5F0),
+                                color: isDark ? AppColors.darkScaffold : const Color(0xFFFFF5F0),
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: Column(
@@ -142,7 +152,7 @@ class ReportCardScreen extends StatelessWidget {
                                   ),
                                   Divider(
                                     height: 1,
-                                    color: Colors.grey[300],
+                                    color: isDark ? AppColors.darkSurfaceVariant : Colors.grey[300],
                                   ),
                                   _StatRow(
                                     icon: '❓',
@@ -151,7 +161,7 @@ class ReportCardScreen extends StatelessWidget {
                                   ),
                                   Divider(
                                     height: 1,
-                                    color: Colors.grey[300],
+                                    color: isDark ? AppColors.darkSurfaceVariant : Colors.grey[300],
                                   ),
                                   _StatRow(
                                     icon: '❌',
@@ -160,7 +170,7 @@ class ReportCardScreen extends StatelessWidget {
                                   ),
                                   Divider(
                                     height: 1,
-                                    color: Colors.grey[300],
+                                    color: isDark ? AppColors.darkSurfaceVariant : Colors.grey[300],
                                   ),
                                   _StatRow(
                                     icon: '✅',
@@ -179,7 +189,7 @@ class ReportCardScreen extends StatelessWidget {
                               child: ElevatedButton(
                                 onPressed: () {},
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: const Color(0xFFCB3D32),
+                                  backgroundColor: isDark ? AppColors.darkPrimary : const Color(0xFFCB3D32),
                                   padding:
                                       const EdgeInsets.symmetric(vertical: 16),
                                   shape: RoundedRectangleBorder(
@@ -189,18 +199,16 @@ class ReportCardScreen extends StatelessWidget {
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    Icon(Icons.download, color: Colors.white),
-                                    SizedBox(width: 8),
+                                    const Icon(Icons.download, color: Colors.white),
+                                    const SizedBox(width: 8),
                                     Text(
                                       'Download',
                                       style: GoogleFonts.montserratAlternates(
-                                        color:
-                                            const Color(0xFFFFFFFF), // #000000
-                                        fontWeight:
-                                            FontWeight.w700, // Bold (700)
-                                        fontSize: 16, // 16px
-                                        height: 1.0, // line-height: 100%
-                                        letterSpacing: 0, // 0px
+                                        color: const Color(0xFFFFFFFF),
+                                        fontWeight: FontWeight.w700,
+                                        fontSize: 16,
+                                        height: 1.0,
+                                        letterSpacing: 0,
                                       ),
                                     ),
                                   ],
@@ -209,14 +217,14 @@ class ReportCardScreen extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(height: 12),
-                          const Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 16),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
                             child: Center(
                               child: Text(
                                 'Or share with',
                                 style: TextStyle(
                                   fontSize: 12,
-                                  color: Colors.grey,
+                                  color: isDark ? AppColors.darkOnSurfaceVariant : Colors.grey,
                                 ),
                               ),
                             ),
@@ -231,29 +239,29 @@ class ReportCardScreen extends StatelessWidget {
                                 style: OutlinedButton.styleFrom(
                                   padding:
                                       const EdgeInsets.symmetric(vertical: 14),
-                                  side: const BorderSide(
-                                    color: Color(0xFFCB3D32),
+                                  side: BorderSide(
+                                    color: isDark ? AppColors.darkPrimary : const Color(0xFFCB3D32),
                                     width: 2,
                                   ),
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(12),
                                   ),
                                 ),
-                                child: const Row(
+                                child: Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     Icon(
                                       Icons.share,
-                                      color: Color(0xFFCB3D32),
+                                      color: isDark ? AppColors.darkPrimary : const Color(0xFFCB3D32),
                                       size: 20,
                                     ),
-                                    SizedBox(width: 8),
+                                    const SizedBox(width: 8),
                                     Text(
                                       'Share it o Whatsapp',
                                       style: TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.bold,
-                                        color: Color(0xFFCB3D32),
+                                        color: isDark ? AppColors.darkPrimary : const Color(0xFFCB3D32),
                                       ),
                                     ),
                                   ],
@@ -289,6 +297,8 @@ class _StatRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       child: Row(
@@ -299,20 +309,20 @@ class _StatRow extends StatelessWidget {
             child: Text(
               label,
               style: GoogleFonts.montserratAlternates(
-                color: const Color(0xFF000000), // #000000
-                fontWeight: FontWeight.w500, // Bold (700)
-                fontSize: 14, // 16px
-                height: 1.0, // line-height: 100%
-                letterSpacing: 0, // 0px
+                color: isDark ? AppColors.darkOnSurface : const Color(0xFF000000),
+                fontWeight: FontWeight.w500,
+                fontSize: 14,
+                height: 1.0,
+                letterSpacing: 0,
               ),
             ),
           ),
           Text(
             value,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.bold,
-              color: Colors.black87,
+              color: isDark ? AppColors.darkOnSurface : Colors.black87,
             ),
           ),
         ],

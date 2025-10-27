@@ -4,17 +4,23 @@ import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:si_math/Home/AffliateScreen.dart';
 import 'package:si_math/Widget/PrimaryButton.dart';
+import 'package:si_math/theme/app_colors.dart';
 
 class ReferAFriendScreen extends StatelessWidget {
   const ReferAFriendScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return Scaffold(
-      backgroundColor: Color(0xFFFFFFFF),
+      backgroundColor: isDark ? AppColors.darkScaffold : const Color(0xFFFFFFFF),
       appBar: AppBar(
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black87),
+          icon: Icon(
+            Icons.arrow_back, 
+            color: isDark ? AppColors.darkOnSurface : Colors.black87,
+          ),
           onPressed: () {
             Get.back();
           },
@@ -26,11 +32,11 @@ class ReferAFriendScreen extends StatelessWidget {
             fontSize: 25.49,
             height: 32.77 / 25.49,
             letterSpacing: 0.09,
-            color: Color(0xFF27272A),
+            color: isDark ? AppColors.darkOnSurface : const Color(0xFF27272A),
           ),
         ),
         centerTitle: true,
-        backgroundColor: Colors.white,
+        backgroundColor: isDark ? AppColors.darkSurface : Colors.white,
         elevation: 0,
       ),
       body: ListView(
@@ -60,22 +66,26 @@ class ReferAFriendScreen extends StatelessWidget {
               Expanded(
                 child: Container(
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFFE5DC),
+                    color: isDark ? AppColors.darkSurface : const Color(0xFFFFE5DC),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   padding: const EdgeInsets.all(16),
                   child: Column(
-                    children: const [
+                    children: [
                       Text(
                         'Your Friend gets',
-                        style: TextStyle(fontSize: 12, color: Colors.grey),
+                        style: TextStyle(
+                          fontSize: 12, 
+                          color: isDark ? AppColors.darkOnSurfaceVariant : Colors.grey,
+                        ),
                       ),
-                      SizedBox(height: 8),
+                      const SizedBox(height: 8),
                       Text(
                         '💰 25 points',
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
+                          color: isDark ? AppColors.darkOnSurface : Colors.black,
                         ),
                       ),
                     ],
@@ -86,22 +96,26 @@ class ReferAFriendScreen extends StatelessWidget {
               Expanded(
                 child: Container(
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFFE5DC),
+                    color: isDark ? AppColors.darkSurface : const Color(0xFFFFE5DC),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   padding: const EdgeInsets.all(16),
                   child: Column(
-                    children: const [
+                    children: [
                       Text(
                         'You get',
-                        style: TextStyle(fontSize: 12, color: Colors.grey),
+                        style: TextStyle(
+                          fontSize: 12, 
+                          color: isDark ? AppColors.darkOnSurfaceVariant : Colors.grey,
+                        ),
                       ),
-                      SizedBox(height: 8),
+                      const SizedBox(height: 8),
                       Text(
                         '💰 100 points',
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
+                          color: isDark ? AppColors.darkOnSurface : Colors.black,
                         ),
                       ),
                     ],
@@ -149,13 +163,16 @@ class ReferAFriendScreen extends StatelessWidget {
           PrimaryButton(
               text: 'Invite friend',
               onPressed: () {
-                Get.to(() => LetsDoAffiliateScreen());
+                Get.to(() => const LetsDoAffiliateScreen());
               }),
           const SizedBox(height: 12),
-          const Center(
+          Center(
             child: Text(
               'Or share with',
-              style: TextStyle(fontSize: 12, color: Colors.grey),
+              style: TextStyle(
+                fontSize: 12, 
+                color: isDark ? AppColors.darkOnSurfaceVariant : Colors.grey,
+              ),
             ),
           ),
           const SizedBox(height: 12),
@@ -166,13 +183,15 @@ class ReferAFriendScreen extends StatelessWidget {
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
-              side: const BorderSide(color: Color(0xFFCB3D32)),
+              side: BorderSide(
+                color: isDark ? AppColors.darkPrimary : const Color(0xFFCB3D32),
+              ),
             ),
-            child: const Text(
+            child: Text(
               '📋 Copy Invite Link',
               style: TextStyle(
                 fontSize: 16,
-                color: Color(0xFFCB3D32),
+                color: isDark ? AppColors.darkPrimary : const Color(0xFFCB3D32),
                 fontWeight: FontWeight.bold,
               ),
             ),

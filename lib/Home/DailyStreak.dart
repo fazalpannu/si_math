@@ -1,22 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:get/get_core/get_core.dart';
 import 'package:get/route_manager.dart';
+import 'package:si_math/theme/app_colors.dart';
 
 class DayStreakScreen extends StatelessWidget {
   const DayStreakScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return Scaffold(
-      backgroundColor: Color(0xFFFFFFFF),
+      backgroundColor: isDark ? AppColors.darkScaffold : const Color(0xFFFFFFFF),
       appBar: AppBar(
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black87),
+          icon: Icon(
+            Icons.arrow_back, 
+            color: isDark ? AppColors.darkOnSurface : Colors.black87,
+          ),
           onPressed: () {
             Get.back();
           },
         ),
-        backgroundColor: Colors.white,
+        backgroundColor: isDark ? AppColors.darkSurface : Colors.white,
         elevation: 0,
       ),
       body: Padding(
@@ -42,16 +48,16 @@ class DayStreakScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 24),
-            const Text(
+            Text(
               '120',
               style: TextStyle(
-                fontFamily: 'Roboto', // or custom font if needed
-                fontSize: 44, // assuming display/small is 44px
+                fontFamily: 'Roboto',
+                fontSize: 44,
                 fontWeight: FontWeight.w700,
                 fontStyle: FontStyle.normal,
                 height: 1.0,
                 letterSpacing: 0.0,
-                color: Color(0xFFCF4233),
+                color: isDark ? AppColors.darkPrimary : const Color(0xFFCF4233),
               ),
             ),
             const SizedBox(height: 4),
@@ -59,18 +65,20 @@ class DayStreakScreen extends StatelessWidget {
               'Day Streak',
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w500,
-                    height:
-                        24 / Theme.of(context).textTheme.titleMedium!.fontSize!,
+                    height: 24 / Theme.of(context).textTheme.titleMedium!.fontSize!,
                     letterSpacing: 0.15,
-                    color: Color(0xFF848484),
+                    color: isDark ? AppColors.darkOnSurfaceVariant : const Color(0xFF848484),
                   ),
             ),
             const SizedBox(height: 40),
             Container(
               margin: const EdgeInsets.symmetric(horizontal: 16),
               decoration: BoxDecoration(
-                border: Border.all(color: Colors.grey[300]!),
+                border: Border.all(
+                  color: isDark ? AppColors.darkSurfaceVariant : Colors.grey[300]!
+                ),
                 borderRadius: BorderRadius.circular(12),
+                color: isDark ? AppColors.darkSurface : Colors.transparent,
               ),
               padding: const EdgeInsets.all(16),
               child: Column(
@@ -88,7 +96,7 @@ class DayStreakScreen extends StatelessWidget {
                                     fontSize: 14.29,
                                     height: 21.43 / 14.29,
                                     letterSpacing: 0.13,
-                                    color: Color(0xFF000000),
+                                    color: isDark ? AppColors.darkOnSurface : const Color(0xFF000000),
                                   ),
                                 ),
                                 const SizedBox(height: 8),
@@ -96,7 +104,7 @@ class DayStreakScreen extends StatelessWidget {
                                   width: 32,
                                   height: 32,
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFFCB3D32),
+                                    color: isDark ? AppColors.darkPrimary : const Color(0xFFCB3D32),
                                     borderRadius: BorderRadius.circular(6),
                                   ),
                                   child: const Center(
@@ -112,7 +120,7 @@ class DayStreakScreen extends StatelessWidget {
                         .toList(),
                   ),
                   const SizedBox(height: 24),
-                  const Text(
+                  Text(
                     'Increase if you practice every day and will return to zero if you skip a day!',
                     textAlign: TextAlign.center,
                     style: TextStyle(
@@ -121,7 +129,7 @@ class DayStreakScreen extends StatelessWidget {
                       fontSize: 16,
                       height: 1.0,
                       letterSpacing: 0.0,
-                      color: Color(0xFF3F3F46),
+                      color: isDark ? AppColors.darkOnSurfaceVariant : const Color(0xFF3F3F46),
                     ),
                   ),
                 ],
@@ -135,7 +143,7 @@ class DayStreakScreen extends StatelessWidget {
                 child: ElevatedButton(
                   onPressed: () {},
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFCB3D32),
+                    backgroundColor: isDark ? AppColors.darkPrimary : const Color(0xFFCB3D32),
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),

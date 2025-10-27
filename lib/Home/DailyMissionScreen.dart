@@ -4,14 +4,17 @@ import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:si_math/Home/DailyChallengeScreen.dart';
 import 'package:si_math/Widget/PrimaryButton.dart';
+import 'package:si_math/theme/app_colors.dart';
 
 class DailyMissionScreen extends StatelessWidget {
   const DailyMissionScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return Scaffold(
-      backgroundColor: Color(0xFFFFFFFF),
+      backgroundColor: isDark ? AppColors.darkScaffold : const Color(0xFFFFFFFF),
       appBar: AppBar(
         title: Text(
           'Daily Mission Update',
@@ -20,14 +23,16 @@ class DailyMissionScreen extends StatelessWidget {
             fontSize: 20,
             height: 32.77 / 20,
             letterSpacing: 0.09,
-            color: const Color(0xFF27272A),
-            // verticalAlign handled by layout widgets
+            color: isDark ? AppColors.darkOnSurface : const Color(0xFF27272A),
           ),
         ),
-        backgroundColor: Colors.white,
+        backgroundColor: isDark ? AppColors.darkSurface : Colors.white,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black87),
+          icon: Icon(
+            Icons.arrow_back, 
+            color: isDark ? AppColors.darkOnSurface : Colors.black87,
+          ),
           onPressed: () {
             Get.back();
           },
@@ -44,12 +49,12 @@ class DailyMissionScreen extends StatelessWidget {
                 'Keep your learning streak alive by practicing every day.',
             progress: 12,
             total: 40,
-            borderColor: const Color(0xFFFFE5DC),
+            borderColor: isDark ? AppColors.darkPrimary.withOpacity(0.3) : const Color(0xFFFFE5DC),
           ),
           const SizedBox(height: 12),
           InkWell(
             onTap: () {
-              Get.to(DailyChallengeScreen());
+              Get.to(const DailyChallengeScreen());
             },
             child: MissionCard(
               icon: '📅',
@@ -58,7 +63,7 @@ class DailyMissionScreen extends StatelessWidget {
                   'Complete a new math challenge each day to earn bonus.',
               progress: 1,
               total: 1,
-              borderColor: const Color(0xFFE5D8DC),
+              borderColor: isDark ? AppColors.darkPrimary.withOpacity(0.3) : const Color(0xFFE5D8DC),
             ),
           ),
           const SizedBox(height: 12),
@@ -69,7 +74,7 @@ class DailyMissionScreen extends StatelessWidget {
                 'Reach the top by finishing levels with perfect scores.',
             progress: 0,
             total: 2,
-            borderColor: const Color(0xFFE8D8DC),
+            borderColor: isDark ? AppColors.darkPrimary.withOpacity(0.3) : const Color(0xFFE8D8DC),
           ),
           const SizedBox(height: 12),
           MissionCard(
@@ -79,9 +84,9 @@ class DailyMissionScreen extends StatelessWidget {
                 'Track your total experience points earned from all lessons.',
             progress: 20,
             total: 40,
-            borderColor: const Color(0xFFFFF0DC),
+            borderColor: isDark ? AppColors.darkPrimary.withOpacity(0.3) : const Color(0xFFFFF0DC),
           ),
-          SizedBox(height: 30),
+          const SizedBox(height: 30),
           PrimaryButton(
               text: 'Invite friend',
               onPressed: () {
@@ -113,10 +118,13 @@ class MissionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return Container(
       decoration: BoxDecoration(
         border: Border.all(color: borderColor, width: 2),
         borderRadius: BorderRadius.circular(12),
+        color: isDark ? AppColors.darkSurface : Colors.transparent,
       ),
       padding: const EdgeInsets.all(12),
       child: Column(
@@ -132,16 +140,17 @@ class MissionCard extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
+                        color: isDark ? AppColors.darkOnSurface : Colors.black,
                       ),
                     ),
                     Text(
                       description,
                       style: TextStyle(
                         fontSize: 12,
-                        color: Colors.grey[600],
+                        color: isDark ? AppColors.darkOnSurfaceVariant : Colors.grey[600],
                       ),
                     ),
                   ],
@@ -149,10 +158,10 @@ class MissionCard extends StatelessWidget {
               ),
               Text(
                 '$progress/$total',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFFCB3D32),
+                  color: isDark ? AppColors.darkPrimary : const Color(0xFFCB3D32),
                 ),
               ),
             ],
@@ -163,9 +172,10 @@ class MissionCard extends StatelessWidget {
             child: LinearProgressIndicator(
               value: progress / total,
               minHeight: 4,
-              backgroundColor: Colors.grey[300],
-              valueColor:
-                  const AlwaysStoppedAnimation<Color>(Color(0xFFCB3D32)),
+              backgroundColor: isDark ? AppColors.darkSurfaceVariant : Colors.grey[300],
+              valueColor: AlwaysStoppedAnimation<Color>(
+                isDark ? AppColors.darkPrimary : const Color(0xFFCB3D32)
+              ),
             ),
           ),
         ],

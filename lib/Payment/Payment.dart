@@ -1,41 +1,44 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:si_math/Widget/PrimaryButton.dart';
+import 'package:si_math/theme/app_colors.dart';
 
 class PaymentMethodListScreen extends StatelessWidget {
   const PaymentMethodListScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return Scaffold(
-        backgroundColor: const Color(0xFFF6F6F6),
+        backgroundColor: isDark ? AppColors.darkScaffold : const Color(0xFFF6F6F6),
         body: SingleChildScrollView(
           child: Column(
             children: [
-              SizedBox(height: 60),
+              const SizedBox(height: 60),
               Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: Row(
                   children: [
                     GestureDetector(
                       onTap: () => Navigator.pop(context),
-                      child: const Icon(
+                      child: Icon(
                         Icons.arrow_back,
-                        color: Color(0xFF27272A),
+                        color: isDark ? AppColors.darkOnSurface : const Color(0xFF27272A),
                         size: 30,
                       ),
                     ),
-                    SizedBox(width: 8),
+                    const SizedBox(width: 8),
                     Expanded(
                         child: Text(
                       'Select Method',
                       textAlign: TextAlign.start,
                       style: GoogleFonts.montserratAlternates(
-                        fontWeight: FontWeight.w700, // Bold
+                        fontWeight: FontWeight.w700,
                         fontSize: 25.49,
-                        height: 32.77 / 25.49, // line-height: 32.77px
+                        height: 32.77 / 25.49,
                         letterSpacing: 0.09,
-                        color: const Color(0xFF27272A), // #27272A
+                        color: isDark ? AppColors.darkOnSurface : const Color(0xFF27272A),
                         shadows: const [
                           Shadow(
                             color: Colors.black,
@@ -54,11 +57,11 @@ class PaymentMethodListScreen extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: Row(
                   children: [
-                    _buildTab('E-Wallet', true),
+                    _buildTab('E-Wallet', true, isDark),
                     const SizedBox(width: 8),
-                    _buildTab('Bank Trasfer', false),
+                    _buildTab('Bank Trasfer', false, isDark),
                     const SizedBox(width: 8),
-                    _buildTab('QRIS', false),
+                    _buildTab('QRIS', false, isDark),
                   ],
                 ),
               ),
@@ -68,7 +71,7 @@ class PaymentMethodListScreen extends StatelessWidget {
                 margin: const EdgeInsets.symmetric(horizontal: 16),
                 padding: const EdgeInsets.all(24),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: isDark ? AppColors.darkSurface : Colors.white,
                   borderRadius: BorderRadius.circular(20),
                   boxShadow: [
                     BoxShadow(
@@ -80,11 +83,12 @@ class PaymentMethodListScreen extends StatelessWidget {
                 ),
                 child: Column(
                   children: [
-                    const Text(
+                    Text(
                       'Bank Detail',
                       style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
+                        color: isDark ? AppColors.darkOnSurface : Colors.black,
                       ),
                     ),
                     const SizedBox(height: 24),
@@ -97,20 +101,20 @@ class PaymentMethodListScreen extends StatelessWidget {
                           builder: (context) => const BankDetailFormScreen(),
                         ),
                       ),
+                      isDark,
                     ),
-                    _buildDivider(),
-                    _buildPaymentOption(
-                        'ShopeePay', 'assets/shopeepay.png', () {}),
-                    _buildDivider(),
-                    _buildPaymentOption('BNI', 'assets/bni.png', () {}),
-                    _buildDivider(),
-                    _buildPaymentOption('GoPay', 'assets/gopay.png', () {}),
-                    _buildDivider(),
-                    _buildPaymentOption('OVO', 'assets/ovo.png', () {}),
-                    _buildDivider(),
-                    _buildPaymentOption('QRIS', 'assets/qris.png', () {}),
-                    _buildDivider(),
-                    _buildPaymentOption('DANA', 'assets/dana.png', () {}),
+                    _buildDivider(isDark),
+                    _buildPaymentOption('ShopeePay', 'assets/shopeepay.png', () {}, isDark),
+                    _buildDivider(isDark),
+                    _buildPaymentOption('BNI', 'assets/bni.png', () {}, isDark),
+                    _buildDivider(isDark),
+                    _buildPaymentOption('GoPay', 'assets/gopay.png', () {}, isDark),
+                    _buildDivider(isDark),
+                    _buildPaymentOption('OVO', 'assets/ovo.png', () {}, isDark),
+                    _buildDivider(isDark),
+                    _buildPaymentOption('QRIS', 'assets/qris.png', () {}, isDark),
+                    _buildDivider(isDark),
+                    _buildPaymentOption('DANA', 'assets/dana.png', () {}, isDark),
                   ],
                 ),
               ),
@@ -119,14 +123,18 @@ class PaymentMethodListScreen extends StatelessWidget {
         ));
   }
 
-  Widget _buildTab(String text, bool isSelected) {
+  Widget _buildTab(String text, bool isSelected, bool isDark) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
       decoration: BoxDecoration(
-        color: isSelected ? Color(0xFFFDF4F3) : Color(0xFFFFFFFF),
+        color: isSelected 
+          ? (isDark ? AppColors.darkSurface : const Color(0xFFFDF4F3))
+          : (isDark ? AppColors.darkSurfaceVariant : const Color(0xFFFFFFFF)),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: isSelected ? const Color(0xFFD84339) : Colors.grey[300]!,
+          color: isSelected 
+            ? (isDark ? AppColors.darkPrimary : const Color(0xFFD84339))
+            : (isDark ? AppColors.darkSurfaceVariant : Colors.grey[300]!),
         ),
       ),
       child: Text(
@@ -134,13 +142,15 @@ class PaymentMethodListScreen extends StatelessWidget {
         style: TextStyle(
           fontSize: 14,
           fontWeight: FontWeight.w500,
-          color: isSelected ? const Color(0xFFD84339) : Colors.grey[600],
+          color: isSelected 
+            ? (isDark ? AppColors.darkPrimary : const Color(0xFFD84339))
+            : (isDark ? AppColors.darkOnSurfaceVariant : Colors.grey[600]),
         ),
       ),
     );
   }
 
-  Widget _buildPaymentOption(String name, String iconPath, VoidCallback onTap) {
+  Widget _buildPaymentOption(String name, String iconPath, VoidCallback onTap, bool isDark) {
     return GestureDetector(
       onTap: onTap,
       child: Padding(
@@ -151,7 +161,7 @@ class PaymentMethodListScreen extends StatelessWidget {
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: Colors.grey[100],
+                color: isDark ? AppColors.darkSurfaceVariant : Colors.grey[100],
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Center(
@@ -165,13 +175,17 @@ class PaymentMethodListScreen extends StatelessWidget {
             Expanded(
               child: Text(
                 name,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w500,
+                  color: isDark ? AppColors.darkOnSurface : Colors.black,
                 ),
               ),
             ),
-            const Icon(Icons.chevron_right, color: Color(0xFF18181B)),
+            Icon(
+              Icons.chevron_right, 
+              color: isDark ? AppColors.darkOnSurface : const Color(0xFF18181B),
+            ),
           ],
         ),
       ),
@@ -191,9 +205,9 @@ class PaymentMethodListScreen extends StatelessWidget {
     return icons[name] ?? '💳';
   }
 
-  Widget _buildDivider() {
+  Widget _buildDivider(bool isDark) {
     return Divider(
-      color: Colors.grey[200],
+      color: isDark ? AppColors.darkSurfaceVariant : Colors.grey[200],
       height: 1,
     );
   }
@@ -205,8 +219,10 @@ class BankDetailFormScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F5F5),
+      backgroundColor: isDark ? AppColors.darkScaffold : const Color(0xFFF5F5F5),
       body: Column(
         children: [
           Expanded(
@@ -220,23 +236,23 @@ class BankDetailFormScreen extends StatelessWidget {
                       children: [
                         GestureDetector(
                           onTap: () => Navigator.pop(context),
-                          child: const Icon(
+                          child: Icon(
                             Icons.arrow_back,
-                            color: Color(0xFF27272A),
+                            color: isDark ? AppColors.darkOnSurface : const Color(0xFF27272A),
                             size: 30,
                           ),
                         ),
-                        SizedBox(width: 10),
+                        const SizedBox(width: 10),
                         Expanded(
                             child: Text(
                           'Select Method',
                           textAlign: TextAlign.start,
                           style: GoogleFonts.montserratAlternates(
-                            fontWeight: FontWeight.w700, // Bold
+                            fontWeight: FontWeight.w700,
                             fontSize: 25.49,
-                            height: 32.77 / 25.49, // line-height: 32.77px
+                            height: 32.77 / 25.49,
                             letterSpacing: 0.09,
-                            color: const Color(0xFF27272A), // #27272A
+                            color: isDark ? AppColors.darkOnSurface : const Color(0xFF27272A),
                             shadows: const [
                               Shadow(
                                 color: Colors.black,
@@ -256,7 +272,7 @@ class BankDetailFormScreen extends StatelessWidget {
                     margin: const EdgeInsets.symmetric(horizontal: 16),
                     padding: const EdgeInsets.all(24),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: isDark ? AppColors.darkSurface : Colors.white,
                       borderRadius: BorderRadius.circular(20),
                       boxShadow: [
                         BoxShadow(
@@ -269,12 +285,13 @@ class BankDetailFormScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Center(
+                        Center(
                           child: Text(
                             'Bank Detail',
                             style: TextStyle(
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
+                              color: isDark ? AppColors.darkOnSurface : Colors.black,
                             ),
                           ),
                         ),
@@ -284,19 +301,20 @@ class BankDetailFormScreen extends StatelessWidget {
                           padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
                             border: Border.all(
-                              color: Colors.grey[300]!,
+                              color: isDark ? AppColors.darkSurfaceVariant : Colors.grey[300]!,
                               style: BorderStyle.solid,
                             ),
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: const [
+                            children: [
                               Text(
                                 'Payment Method',
                                 style: TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w600,
+                                  color: isDark ? AppColors.darkOnSurface : Colors.black,
                                 ),
                               ),
                               Text(
@@ -304,18 +322,19 @@ class BankDetailFormScreen extends StatelessWidget {
                                 style: TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w600,
+                                  color: isDark ? AppColors.darkOnSurface : Colors.black,
                                 ),
                               ),
                             ],
                           ),
                         ),
                         const SizedBox(height: 24),
-                        const Text(
+                        Text(
                           'Virtual Account Number',
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
-                            color: Colors.black87,
+                            color: isDark ? AppColors.darkOnSurface : Colors.black87,
                           ),
                         ),
                         const SizedBox(height: 12),
@@ -323,7 +342,7 @@ class BankDetailFormScreen extends StatelessWidget {
                           padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
                             border: Border.all(
-                              color: Colors.grey[300]!,
+                              color: isDark ? AppColors.darkSurfaceVariant : Colors.grey[300]!,
                               style: BorderStyle.solid,
                             ),
                             borderRadius: BorderRadius.circular(12),
@@ -332,17 +351,17 @@ class BankDetailFormScreen extends StatelessWidget {
                             'Meet Patel',
                             style: TextStyle(
                               fontSize: 14,
-                              color: Colors.grey[400],
+                              color: isDark ? AppColors.darkOnSurfaceVariant : Colors.grey[400],
                             ),
                           ),
                         ),
                         const SizedBox(height: 24),
-                        const Text(
+                        Text(
                           'Payment Method',
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
-                            color: Colors.black87,
+                            color: isDark ? AppColors.darkOnSurface : Colors.black87,
                           ),
                         ),
                         const SizedBox(height: 12),
@@ -350,7 +369,7 @@ class BankDetailFormScreen extends StatelessWidget {
                           padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
                             border: Border.all(
-                              color: Colors.grey[300]!,
+                              color: isDark ? AppColors.darkSurfaceVariant : Colors.grey[300]!,
                               style: BorderStyle.solid,
                             ),
                             borderRadius: BorderRadius.circular(12),
@@ -359,7 +378,7 @@ class BankDetailFormScreen extends StatelessWidget {
                             '\$564',
                             style: TextStyle(
                               fontSize: 14,
-                              color: Colors.grey[400],
+                              color: isDark ? AppColors.darkOnSurfaceVariant : Colors.grey[400],
                             ),
                           ),
                         ),
@@ -370,7 +389,7 @@ class BankDetailFormScreen extends StatelessWidget {
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               fontSize: 12,
-                              color: Colors.grey[500],
+                              color: isDark ? AppColors.darkOnSurfaceVariant : Colors.grey[500],
                               height: 1.5,
                             ),
                           ),
@@ -390,10 +409,10 @@ class BankDetailFormScreen extends StatelessWidget {
                 onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute(
-                      builder: (context) => PaymentSuccessScreen()),
+                      builder: (context) => const PaymentSuccessScreen()),
                 ),
               )),
-          SizedBox(height: 20),
+          const SizedBox(height: 20),
         ],
       ),
     );
@@ -406,19 +425,33 @@ class PaymentSuccessScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return Scaffold(
       body: Container(
-        decoration: const BoxDecoration(
-          gradient: RadialGradient(
-            center: Alignment.center, // 50% 50%
-            radius: 0.8, // controls gradient spread
-            colors: [
-              Color(0xFFCF4233), // inner color
-              Color(0xFF902F24), // outer color
-            ],
-            stops: [0.7303, 1.0], // 73.03%, 100%
-          ),
-        ),
+        decoration: isDark
+            ? const BoxDecoration(
+                gradient: RadialGradient(
+                  center: Alignment.center,
+                  radius: 0.8,
+                  colors: [
+                    Color(0xFF2D2D2D),
+                    Color(0xFF1F1F1F),
+                  ],
+                  stops: [0.7303, 1.0],
+                ),
+              )
+            : const BoxDecoration(
+                gradient: RadialGradient(
+                  center: Alignment.center,
+                  radius: 0.8,
+                  colors: [
+                    Color(0xFFCF4233),
+                    Color(0xFF902F24),
+                  ],
+                  stops: [0.7303, 1.0],
+                ),
+              ),
         child: SafeArea(
           child: Column(
             children: [
@@ -446,38 +479,34 @@ class PaymentSuccessScreen extends StatelessWidget {
                   margin: const EdgeInsets.symmetric(horizontal: 24),
                   padding: const EdgeInsets.all(24),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: isDark ? AppColors.darkSurface : Colors.white,
                     borderRadius: BorderRadius.circular(24),
                   ),
                   child: Column(
                     children: [
                       // Success Icon
-                      Container(child: Image.asset('assets/SuccessIcon.png')),
+                      Image.asset('assets/SuccessIcon.png'),
                       const SizedBox(height: 24),
                       Text(
                         'Payment Success!',
                         style: GoogleFonts.roboto(
-                          fontWeight: FontWeight.w600, // SemiBold (600)
+                          fontWeight: FontWeight.w600,
                           fontSize: 19.08,
-                          height: 26.72 / 19.08, // line-height: 26.72px
-                          letterSpacing: 0.0, // 0%
-                          color: const Color(0xFF121212), // #121212
+                          height: 26.72 / 19.08,
+                          letterSpacing: 0.0,
+                          color: isDark ? AppColors.darkOnSurface : const Color(0xFF121212),
                         ),
                       ),
                       const SizedBox(height: 32),
                       // Transaction Details
-                      _buildDetailRow('References Number', '000085752257'),
-                      // _buildDivider(),
-                      _buildDetailRow('Date', 'Mar 22, 2023'),
-                      // _buildDivider(),
-                      _buildDetailRow('Time', '07:80 AM'),
-                      // _buildDivider(),
-                      _buildDetailRow('Payment Method', 'Credit Card'),
-                      // _buildDivider(),
-                      _buildDetailRow('Sender Name', 'Azna ijaz'),
-                      _buildDivider(),
-                      _buildDetailRow('Amount', 'IDR 1,000,000'),
-                      _buildDivider(),
+                      _buildDetailRow('References Number', '000085752257', isDark),
+                      _buildDetailRow('Date', 'Mar 22, 2023', isDark),
+                      _buildDetailRow('Time', '07:80 AM', isDark),
+                      _buildDetailRow('Payment Method', 'Credit Card', isDark),
+                      _buildDetailRow('Sender Name', 'Azna ijaz', isDark),
+                      _buildDivider(isDark),
+                      _buildDetailRow('Amount', 'IDR 1,000,000', isDark),
+                      _buildDivider(isDark),
                       const Spacer(),
                       // Get PDF Receipt Button
                       SizedBox(
@@ -486,28 +515,30 @@ class PaymentSuccessScreen extends StatelessWidget {
                         child: OutlinedButton(
                           onPressed: () {},
                           style: OutlinedButton.styleFrom(
-                            side: const BorderSide(
-                              color: Color(0xFFFFCDD2),
+                            side: BorderSide(
+                              color: isDark ? AppColors.darkPrimary : const Color(0xFFFFCDD2),
                             ),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(16),
                             ),
-                            backgroundColor: const Color(0xFFFFF3F4),
+                            backgroundColor: isDark 
+                              ? AppColors.darkSurfaceVariant 
+                              : const Color(0xFFFFF3F4),
                           ),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
-                            children: const [
+                            children: [
                               Icon(
                                 Icons.download,
-                                color: Color(0xFFD84339),
+                                color: isDark ? AppColors.darkPrimary : const Color(0xFFD84339),
                               ),
-                              SizedBox(width: 8),
+                              const SizedBox(width: 8),
                               Text(
                                 'Get PDF Receipt',
                                 style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w600,
-                                  color: Color(0xFFD84339),
+                                  color: isDark ? AppColors.darkPrimary : const Color(0xFFD84339),
                                 ),
                               ),
                             ],
@@ -530,17 +561,17 @@ class PaymentSuccessScreen extends StatelessWidget {
                       Navigator.popUntil(context, (route) => route.isFirst);
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.white,
+                      backgroundColor: isDark ? AppColors.darkSurface : Colors.white,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(16),
                       ),
                     ),
-                    child: const Text(
+                    child: Text(
                       'Back to Home',
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFFD84339),
+                        color: isDark ? AppColors.darkPrimary : const Color(0xFFD84339),
                       ),
                     ),
                   ),
@@ -554,7 +585,7 @@ class PaymentSuccessScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildDetailRow(String label, String value) {
+  Widget _buildDetailRow(String label, String value, bool isDark) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 12),
       child: Row(
@@ -562,16 +593,17 @@ class PaymentSuccessScreen extends StatelessWidget {
         children: [
           Text(
             label,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 14,
-              color: Colors.grey,
+              color: isDark ? AppColors.darkOnSurfaceVariant : Colors.grey,
             ),
           ),
           Text(
             value,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w600,
+              color: isDark ? AppColors.darkOnSurface : Colors.black,
             ),
           ),
         ],
@@ -579,10 +611,11 @@ class PaymentSuccessScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildDivider() {
+  Widget _buildDivider(bool isDark) {
     return Divider(
-      color: Colors.grey[200],
+      color: isDark ? AppColors.darkSurfaceVariant : Colors.grey[200],
       height: 1,
     );
   }
 }
+

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:si_math/theme/app_colors.dart';
 
 class ChatScreen extends StatefulWidget {
   const ChatScreen({Key? key}) : super(key: key);
@@ -93,8 +94,10 @@ class _ChatScreenState extends State<ChatScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return Scaffold(
-      backgroundColor: Color(0xFFFAFAFA),
+      backgroundColor: isDark ? AppColors.darkScaffold : const Color(0xFFFAFAFA),
       body: SafeArea(
         child: Column(
           children: [
@@ -104,13 +107,14 @@ class _ChatScreenState extends State<ChatScreen> {
               child: Row(
                 children: [
                   Image.asset('assets/logo.png'),
-                  const Expanded(
+                  Expanded(
                     child: Center(
                       child: Text(
                         'Chat',
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
+                          color: isDark ? AppColors.darkOnSurface : Colors.black,
                         ),
                       ),
                     ),
@@ -129,7 +133,7 @@ class _ChatScreenState extends State<ChatScreen> {
                   final message = _messages[index];
                   return Padding(
                     padding: const EdgeInsets.only(bottom: 12),
-                    child: _buildMessage(message),
+                    child: _buildMessage(message, isDark),
                   );
                 },
               ),
@@ -139,7 +143,7 @@ class _ChatScreenState extends State<ChatScreen> {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: Color(0xFFFAFAFA),
+                color: isDark ? AppColors.darkScaffold : const Color(0xFFFAFAFA),
               ),
               child: Row(
                 children: [
@@ -147,28 +151,33 @@ class _ChatScreenState extends State<ChatScreen> {
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFFFFFF), // #FFFFFF
+                        color: isDark ? AppColors.darkSurface : const Color(0xFFFFFFFF),
                         border: Border.all(
-                          color: const Color(0xFFEBEBEB), // #EBEBEB
+                          color: isDark ? AppColors.darkSurfaceVariant : const Color(0xFFEBEBEB),
                           width: 1,
                         ),
-                        boxShadow: const [
+                        boxShadow: [
                           BoxShadow(
-                            color: Color(
-                                0x1F222222), // #2222221F = 12% opacity black
-                            offset: Offset(0, 0),
+                            color: isDark 
+                                ? Colors.black.withOpacity(0.3)
+                                : const Color(0x1F222222),
+                            offset: const Offset(0, 0),
                             blurRadius: 16,
                           ),
                         ],
-                        borderRadius:
-                            BorderRadius.circular(8), // optional rounding
+                        borderRadius: BorderRadius.circular(8),
                       ),
                       child: TextField(
                         controller: _textController,
-                        decoration: const InputDecoration(
+                        style: TextStyle(
+                          color: isDark ? AppColors.darkOnSurface : Colors.black,
+                        ),
+                        decoration: InputDecoration(
                           hintText: 'Ask me anything....',
                           border: InputBorder.none,
-                          hintStyle: TextStyle(color: Colors.grey),
+                          hintStyle: TextStyle(
+                            color: isDark ? AppColors.darkOnSurfaceVariant : Colors.grey,
+                          ),
                         ),
                         onSubmitted: (_) => _sendMessage(),
                       ),
@@ -190,7 +199,7 @@ class _ChatScreenState extends State<ChatScreen> {
     );
   }
 
-  Widget _buildMessage(ChatMessage message) {
+  Widget _buildMessage(ChatMessage message, bool isDark) {
     if (message.isUser) {
       return Align(
         alignment: Alignment.centerRight,
@@ -198,7 +207,7 @@ class _ChatScreenState extends State<ChatScreen> {
           padding: const EdgeInsets.all(16),
           margin: const EdgeInsets.only(left: 50),
           decoration: BoxDecoration(
-            color: const Color(0xFFCF4233),
+            color: isDark ? AppColors.darkPrimary : const Color(0xFFCF4233),
             borderRadius: BorderRadius.circular(16),
           ),
           child: Text(
@@ -218,14 +227,14 @@ class _ChatScreenState extends State<ChatScreen> {
           padding: const EdgeInsets.all(16),
           margin: const EdgeInsets.only(right: 50),
           decoration: BoxDecoration(
-            color: Color(0xFFFFFFFF),
+            color: isDark ? AppColors.darkSurface : const Color(0xFFFFFFFF),
             borderRadius: BorderRadius.circular(16),
           ),
           child: Text(
             message.text,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 14,
-              color: Colors.black87,
+              color: isDark ? AppColors.darkOnSurface : Colors.black87,
               height: 1.4,
             ),
           ),
@@ -428,8 +437,10 @@ class MathResultScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return Scaffold(
-      backgroundColor: Color(0xFFFAFAFA),
+      backgroundColor: isDark ? AppColors.darkScaffold : const Color(0xFFFAFAFA),
       body: SafeArea(
         child: Column(
           children: [
@@ -440,15 +451,20 @@ class MathResultScreen extends StatelessWidget {
                 children: [
                   GestureDetector(
                     onTap: () => Navigator.pop(context),
-                    child: const Icon(Icons.arrow_back, size: 28),
+                    child: Icon(
+                      Icons.arrow_back,
+                      size: 28,
+                      color: isDark ? AppColors.darkOnSurface : Colors.black,
+                    ),
                   ),
-                  const Expanded(
+                  Expanded(
                     child: Center(
                       child: Text(
                         'Chat',
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
+                          color: isDark ? AppColors.darkOnSurface : Colors.black,
                         ),
                       ),
                     ),
@@ -470,7 +486,7 @@ class MathResultScreen extends StatelessWidget {
                       padding: const EdgeInsets.all(12),
                       margin: const EdgeInsets.only(left: 50),
                       decoration: BoxDecoration(
-                        color: Colors.grey[300],
+                        color: isDark ? AppColors.darkSurfaceVariant : Colors.grey[300],
                         borderRadius: BorderRadius.circular(16),
                       ),
                       child: Column(
@@ -479,15 +495,15 @@ class MathResultScreen extends StatelessWidget {
                           Container(
                             padding: const EdgeInsets.all(8),
                             decoration: BoxDecoration(
-                              color: Colors.grey[400],
+                              color: isDark ? AppColors.darkSurface : Colors.grey[400],
                               borderRadius: BorderRadius.circular(8),
                             ),
-                            child: const Text(
+                            child: Text(
                               '3) 2x + xy\n   x(x - y)',
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w500,
-                                color: Colors.black87,
+                                color: isDark ? AppColors.darkOnSurface : Colors.black87,
                               ),
                             ),
                           ),
@@ -504,11 +520,13 @@ class MathResultScreen extends StatelessWidget {
                       padding: const EdgeInsets.all(16),
                       margin: const EdgeInsets.only(right: 30),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: isDark ? AppColors.darkSurface : Colors.white,
                         borderRadius: BorderRadius.circular(16),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.05),
+                            color: isDark 
+                                ? Colors.black.withOpacity(0.3)
+                                : Colors.black.withOpacity(0.05),
                             blurRadius: 10,
                             offset: const Offset(0, 2),
                           ),
@@ -517,38 +535,38 @@ class MathResultScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
+                          Text(
                             'Analysis:',
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
-                              color: Colors.black87,
+                              color: isDark ? AppColors.darkOnSurface : Colors.black87,
                             ),
                           ),
                           const SizedBox(height: 12),
-                          const Text(
+                          Text(
                             'We have:\nx(2+yx(x-y))\\frac{2x + xy}{x(x - y)}\nx(x−y)x(x-y)2x+xy\n\nStep 1: Factor the numerator\nIn 2x×yx2x + xy2x+xy, we can take out xxxxxx as a common factor:\n2x+yx=(2+y)2x + xy = x(2 + y)2x+xy=x(2+y)\n\nStep 2: Rewrite the fraction\nx(2+y)x(x-y)\\frac{x(2 + y)}{x(x - y)}x(x-y)x(2+y)\n\nStep 3: Cancel the common xxx term\nx(2+y)x(x-y)=2+yx-y',
                             style: TextStyle(
                               fontSize: 14,
-                              color: Colors.black87,
+                              color: isDark ? AppColors.darkOnSurface : Colors.black87,
                               height: 1.5,
                             ),
                           ),
                           const SizedBox(height: 16),
-                          const Text(
+                          Text(
                             'Final Answer:',
                             style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.bold,
-                              color: Colors.black87,
+                              color: isDark ? AppColors.darkOnSurface : Colors.black87,
                             ),
                           ),
                           const SizedBox(height: 4),
-                          const Text(
+                          Text(
                             '2+yx-y\\frac{2 + y}{x - y}x-y2+y',
                             style: TextStyle(
                               fontSize: 14,
-                              color: Colors.black87,
+                              color: isDark ? AppColors.darkOnSurface : Colors.black87,
                             ),
                           ),
                         ],
@@ -563,7 +581,7 @@ class MathResultScreen extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: Color(0xFFFAFAFA),
+                color: isDark ? AppColors.darkScaffold : const Color(0xFFFAFAFA),
               ),
               child: Row(
                 children: [
@@ -571,27 +589,32 @@ class MathResultScreen extends StatelessWidget {
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFFFFFF), // #FFFFFF
+                        color: isDark ? AppColors.darkSurface : const Color(0xFFFFFFFF),
                         border: Border.all(
-                          color: const Color(0xFFEBEBEB), // #EBEBEB
+                          color: isDark ? AppColors.darkSurfaceVariant : const Color(0xFFEBEBEB),
                           width: 1,
                         ),
-                        boxShadow: const [
+                        boxShadow: [
                           BoxShadow(
-                            color: Color(
-                                0x1F222222), // #2222221F = 12% opacity black
-                            offset: Offset(0, 0),
+                            color: isDark 
+                                ? Colors.black.withOpacity(0.3)
+                                : const Color(0x1F222222),
+                            offset: const Offset(0, 0),
                             blurRadius: 16,
                           ),
                         ],
-                        borderRadius:
-                            BorderRadius.circular(8), // optional rounding
+                        borderRadius: BorderRadius.circular(8),
                       ),
-                      child: const TextField(
+                      child: TextField(
+                        style: TextStyle(
+                          color: isDark ? AppColors.darkOnSurface : Colors.black,
+                        ),
                         decoration: InputDecoration(
                           hintText: 'Ask me anything....',
                           border: InputBorder.none,
-                          hintStyle: TextStyle(color: Colors.grey),
+                          hintStyle: TextStyle(
+                            color: isDark ? AppColors.darkOnSurfaceVariant : Colors.grey,
+                          ),
                         ),
                       ),
                     ),

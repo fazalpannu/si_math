@@ -6,19 +6,25 @@ import 'package:si_math/Auth/GetStarted.dart';
 import 'package:si_math/Auth/SignIn.dart';
 import 'package:si_math/Widget/Button.dart';
 import 'package:si_math/Widget/PrimaryButton.dart';
+import 'package:si_math/theme/app_colors.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
+        backgroundColor: isDark ? AppColors.darkScaffold : Colors.transparent,
         body: Stack(
       children: [
-        /// Background SVG
+        /// Background Image
         Positioned.fill(
           child: FittedBox(
-              fit: BoxFit.cover, child: Image.asset('assets/Onboarding.png')),
+              fit: BoxFit.cover,
+              child: Image.asset(
+                'assets/Onboarding.png',
+              )),
         ),
 
         /// Foreground content (centered)
@@ -51,36 +57,35 @@ class HomePage extends StatelessWidget {
                 GestureDetector(
                   onTap: () {
                     print("Secondary button tapped!");
-                    // Add your navigation or logic here
                     Get.off(() => LoginScreen());
                   },
                   child: Container(
                     width: double.infinity,
                     height: 60,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFFFFFF),
+                      color: isDark ? AppColors.darkCardBackground : const Color(0xFFFFFFFF),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                        color: const Color(0xFFC9C9C9),
+                        color: isDark ? AppColors.darkBorder : const Color(0xFFC9C9C9),
                         width: 2,
                       ),
-                      boxShadow: const [
+                      boxShadow: [
                         BoxShadow(
-                          color: Color(0xFFE8E8E8),
-                          offset: Offset(0, 4),
+                          color: isDark ? AppColors.darkShadow : const Color(0xFFE8E8E8),
+                          offset: const Offset(0, 4),
                           blurRadius: 0,
                           spreadRadius: 1,
                         ),
                       ],
                     ),
-                    child: const Center(
+                    child: Center(
                       child: Text(
                         "I already have an account",
                         style: TextStyle(
                           fontFamily: "Look Boys",
                           fontSize: 24,
                           fontWeight: FontWeight.w400,
-                          color: Color(0xFF686868),
+                          color: isDark ? AppColors.darkOnSurface : const Color(0xFF686868),
                         ),
                       ),
                     ),

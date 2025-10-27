@@ -10,6 +10,7 @@ class AppColors {
   
   // Text Colors
   static const Color lightOnSurface = Color(0xFF18181B);
+  static const Color lightOnSurfaceVariant = Color(0xFF666666);
   static const Color lightOnSurfaceSecondary = Color(0xFF666666);
   static const Color lightOnSurfaceInactive = Color(0xFFB3B3B3);
   
@@ -59,6 +60,7 @@ class AppColors {
   
   // Text Colors
   static const Color darkOnSurface = Color(0xFFF5F5F5);
+  static const Color darkOnSurfaceVariant = Color(0xFFB3B3B3);
   static const Color darkOnSurfaceSecondary = Color(0xFFB3B3B3);
   static const Color darkOnSurfaceInactive = Color(0xFF666666);
   
