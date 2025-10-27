@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:si_math/Profile/RoleBase.dart';
+import 'package:si_math/theme/app_colors.dart';
 
 class CustomCardButton extends StatelessWidget {
   final String img;
@@ -10,11 +11,13 @@ class CustomCardButton extends StatelessWidget {
     Key? key,
     required this.img,
     required this.text,
-    this.onTap, // optional callback
+    this.onTap,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return GestureDetector(
       onTap: onTap ??
           () {
@@ -28,16 +31,16 @@ class CustomCardButton extends StatelessWidget {
         width: 210,
         height: 140,
         decoration: BoxDecoration(
-          color: const Color(0xFFFFFFFF),
+          color: isDark ? AppColors.darkCardBackground : AppColors.lightCardBackground,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: const Color(0xFFE5E5E5),
+            color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
             width: 2,
           ),
-          boxShadow: const [
+          boxShadow: [
             BoxShadow(
-              color: Color(0xFFE5E5E5),
-              offset: Offset(0, 2),
+              color: isDark ? AppColors.darkShadow : AppColors.lightShadow,
+              offset: const Offset(0, 2),
               blurRadius: 0,
               spreadRadius: 1,
             ),
@@ -52,13 +55,13 @@ class CustomCardButton extends StatelessWidget {
               Text(
                 text,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: "Look Boys",
                   fontWeight: FontWeight.w400,
                   fontSize: 20,
                   height: 1.0,
-                  letterSpacing: 1.2, // 6% of 20px
-                  color: Color(0xFF18181B),
+                  letterSpacing: 1.2,
+                  color: isDark ? AppColors.darkOnSurface : AppColors.lightOnSurface,
                 ),
               ),
             ],

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:si_math/theme/app_colors.dart';
 
 class CustomTextField extends StatelessWidget {
   final String? hintText;
@@ -11,9 +12,9 @@ class CustomTextField extends StatelessWidget {
   final int? maxLines;
   final EdgeInsetsGeometry? contentPadding;
   final double borderRadius;
-  final Color borderColor;
-  final Color fillColor;
-  final Color shadowColor;
+  final Color? borderColor;
+  final Color? fillColor;
+  final Color? shadowColor;
   final bool hasShadow;
   final TextStyle? textStyle;
   final Widget? prefixIcon;
@@ -31,9 +32,9 @@ class CustomTextField extends StatelessWidget {
     this.maxLines = 1,
     this.contentPadding,
     this.borderRadius = 12.0,
-    this.borderColor = const Color(0xFFE5E5E5),
-    this.fillColor = Colors.white,
-    this.shadowColor = const Color(0xFFE5E5E5),
+    this.borderColor,
+    this.fillColor,
+    this.shadowColor,
     this.hasShadow = true,
     this.textStyle,
     this.prefixIcon,
@@ -42,6 +43,15 @@ class CustomTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
+    final effectiveBorderColor =
+        borderColor ?? (isDark ? AppColors.darkBorder : AppColors.lightBorder);
+    final effectiveFillColor =
+        fillColor ?? (isDark ? AppColors.darkSurfaceVariant : AppColors.lightSurfaceVariant);
+    final effectiveShadowColor =
+        shadowColor ?? (isDark ? AppColors.darkShadow : AppColors.lightShadow);
+    
     Widget textField = TextField(
       controller: controller,
       obscureText: obscureText,
@@ -51,19 +61,22 @@ class CustomTextField extends StatelessWidget {
       maxLines: maxLines,
       decoration: InputDecoration(
         hintText: hintText,
+        hintStyle: TextStyle(
+          color: isDark ? AppColors.darkOnSurfaceInactive : AppColors.lightOnSurfaceInactive,
+        ),
         contentPadding: contentPadding ??
             const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(borderRadius),
           borderSide: BorderSide(
-            color: borderColor,
+            color: effectiveBorderColor,
             width: 2,
           ),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(borderRadius),
           borderSide: BorderSide(
-            color: borderColor,
+            color: effectiveBorderColor,
             width: 2,
           ),
         ),
@@ -75,16 +88,17 @@ class CustomTextField extends StatelessWidget {
           ),
         ),
         filled: true,
-        fillColor: fillColor,
+        fillColor: effectiveFillColor,
         prefixIcon: prefixIcon,
         suffixIcon: suffixIcon,
       ),
       style: textStyle ??
-          const TextStyle(
+          TextStyle(
+            color: isDark ? AppColors.darkOnSurface : AppColors.lightOnSurface,
             shadows: [
               Shadow(
-                color: Color(0xFFE5E5E5),
-                offset: Offset(0, 2),
+                color: isDark ? AppColors.darkShadow : AppColors.lightShadow,
+                offset: const Offset(0, 2),
                 blurRadius: 0,
               ),
             ],
@@ -97,7 +111,7 @@ class CustomTextField extends StatelessWidget {
           borderRadius: BorderRadius.circular(borderRadius),
           boxShadow: [
             BoxShadow(
-              color: shadowColor,
+              color: effectiveShadowColor,
               offset: const Offset(0, 2),
               blurRadius: 0,
               spreadRadius: 0,

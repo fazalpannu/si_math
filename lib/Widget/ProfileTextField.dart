@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:si_math/theme/app_colors.dart';
 
 class CustomTextField2 extends StatelessWidget {
   final String label;
@@ -13,6 +14,8 @@ class CustomTextField2 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -20,11 +23,11 @@ class CustomTextField2 extends StatelessWidget {
         Text(
           label,
           style: GoogleFonts.montserratAlternates(
-            fontWeight: FontWeight.w400, // Regular
+            fontWeight: FontWeight.w400,
             fontSize: 16,
-            height: 1.0, // line-height 100%
+            height: 1.0,
             letterSpacing: 0.09,
-            color: const Color(0xFF3F3F46),
+            color: isDark ? AppColors.darkOnSurface : AppColors.lightOnSurface,
           ),
         ),
         const SizedBox(height: 6),
@@ -32,27 +35,33 @@ class CustomTextField2 extends StatelessWidget {
           decoration: InputDecoration(
             hintText: hint,
             hintStyle: GoogleFonts.montserratAlternates(
-              fontWeight: FontWeight.w700, // Bold
+              fontWeight: FontWeight.w700,
               fontSize: 20,
-              height: 1.27, // 25.49 / 20
+              height: 1.27,
               letterSpacing: 0.09,
-              color: Colors.black,
+              color: isDark ? AppColors.darkOnSurface : AppColors.lightOnSurface,
             ),
             isDense: true,
             contentPadding: const EdgeInsets.symmetric(vertical: 4),
-            enabledBorder: const UnderlineInputBorder(
-              borderSide: BorderSide(color: Color(0xFFCF4233), width: 1),
+            enabledBorder: UnderlineInputBorder(
+              borderSide: BorderSide(
+                color: isDark ? AppColors.darkPrimary : AppColors.lightPrimary,
+                width: 1,
+              ),
             ),
-            focusedBorder: const UnderlineInputBorder(
-              borderSide: BorderSide(color: Color(0xFFCF4233), width: 1.2),
+            focusedBorder: UnderlineInputBorder(
+              borderSide: BorderSide(
+                color: isDark ? AppColors.darkPrimary : AppColors.lightPrimary,
+                width: 1.2,
+              ),
             ),
           ),
           style: GoogleFonts.montserratAlternates(
-            fontWeight: FontWeight.w700, // Bold
+            fontWeight: FontWeight.w700,
             fontSize: 20,
             height: 1.27,
             letterSpacing: 0.09,
-            color: Colors.black,
+            color: isDark ? AppColors.darkOnSurface : AppColors.lightOnSurface,
           ),
         ),
         const SizedBox(height: 16),

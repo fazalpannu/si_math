@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:si_math/theme/app_colors.dart';
 
 class InviteFriendsModal extends StatelessWidget {
   const InviteFriendsModal({Key? key}) : super(key: key);
@@ -8,11 +9,12 @@ class InviteFriendsModal extends StatelessWidget {
     Clipboard.setData(
       const ClipboardData(text: 'https://invite.simath.com/'),
     );
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Link copied to clipboard!'),
-        duration: Duration(seconds: 2),
-        backgroundColor: Color(0xFF00BCD4),
+      SnackBar(
+        content: const Text('Link copied to clipboard!'),
+        duration: const Duration(seconds: 2),
+        backgroundColor: isDark ? Colors.cyan : const Color(0xFF00BCD4),
       ),
     );
     Navigator.of(context).pop();
@@ -29,27 +31,30 @@ class InviteFriendsModal extends StatelessWidget {
   }
 
   void _shareToTiktok(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Opening TikTok...'),
-        duration: Duration(seconds: 1),
-        backgroundColor: Colors.black,
+      SnackBar(
+        content: const Text('Opening TikTok...'),
+        duration: const Duration(seconds: 1),
+        backgroundColor: isDark ? Colors.white : Colors.black,
       ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return Dialog(
       backgroundColor: Colors.transparent,
       child: Container(
         margin: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
           borderRadius: BorderRadius.circular(20),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.2),
+              color: Colors.black.withOpacity(isDark ? 0.5 : 0.2),
               blurRadius: 20,
               offset: const Offset(0, 4),
             ),
@@ -68,12 +73,12 @@ class InviteFriendsModal extends StatelessWidget {
                   child: Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: Colors.grey[200],
+                      color: isDark ? AppColors.darkBorder : Colors.grey[200],
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.close,
-                      color: Colors.black54,
+                      color: isDark ? AppColors.darkOnSurface : Colors.black54,
                       size: 20,
                     ),
                   ),
@@ -98,25 +103,25 @@ class InviteFriendsModal extends StatelessWidget {
             const SizedBox(height: 20),
 
             // Title
-            const Text(
+            Text(
               'Invite Friends',
               style: TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
-                color: Colors.black87,
+                color: isDark ? AppColors.darkOnSurface : Colors.black87,
               ),
             ),
             const SizedBox(height: 12),
 
             // Subtitle
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 40),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 40),
               child: Text(
                 'Tell your friends its fre & fun to learn a language on SIMath',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 14,
-                  color: Colors.black54,
+                  color: isDark ? AppColors.darkOnSurfaceSecondary : Colors.black54,
                   height: 1.4,
                 ),
               ),
@@ -132,28 +137,30 @@ class InviteFriendsModal extends StatelessWidget {
                   vertical: 12,
                 ),
                 decoration: BoxDecoration(
-                  border: Border.all(color: Colors.grey[300]!),
+                  border: Border.all(
+                    color: isDark ? AppColors.darkBorder : Colors.grey[300]!,
+                  ),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Row(
                   children: [
-                    const Expanded(
+                    Expanded(
                       child: Text(
                         'https://invite.simath.com/',
                         style: TextStyle(
                           fontSize: 14,
-                          color: Colors.black54,
+                          color: isDark ? AppColors.darkOnSurfaceSecondary : Colors.black54,
                         ),
                       ),
                     ),
                     GestureDetector(
                       onTap: () => _copyLink(context),
-                      child: const Text(
+                      child: Text(
                         'COPY LINK',
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF00BCD4),
+                          color: isDark ? Colors.cyan : const Color(0xFF00BCD4),
                         ),
                       ),
                     ),
@@ -164,11 +171,11 @@ class InviteFriendsModal extends StatelessWidget {
             const SizedBox(height: 20),
 
             // Or share with text
-            const Text(
+            Text(
               'Or share with',
               style: TextStyle(
                 fontSize: 14,
-                color: Colors.black54,
+                color: isDark ? AppColors.darkOnSurfaceSecondary : Colors.black54,
               ),
             ),
             const SizedBox(height: 16),
@@ -182,7 +189,9 @@ class InviteFriendsModal extends StatelessWidget {
                   width: double.infinity,
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   decoration: BoxDecoration(
-                    border: Border.all(color: Colors.grey[300]!),
+                    border: Border.all(
+                      color: isDark ? AppColors.darkBorder : Colors.grey[300]!,
+                    ),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: const Center(
@@ -209,16 +218,18 @@ class InviteFriendsModal extends StatelessWidget {
                   width: double.infinity,
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   decoration: BoxDecoration(
-                    border: Border.all(color: Colors.grey[300]!),
+                    border: Border.all(
+                      color: isDark ? AppColors.darkBorder : Colors.grey[300]!,
+                    ),
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: const Center(
+                  child: Center(
                     child: Text(
                       'Tiktok',
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w500,
-                        color: Color(0xFF00BCD4),
+                        color: isDark ? Colors.cyan : const Color(0xFF00BCD4),
                       ),
                     ),
                   ),

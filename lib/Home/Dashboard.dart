@@ -15,6 +15,7 @@ import 'package:si_math/Home/SearchScreen.dart';
 import 'package:si_math/Home/Upgrade.dart';
 import 'package:si_math/Profile/ProfileScreen.dart';
 import 'package:si_math/Widget/InviteFriend.dart';
+import 'package:si_math/theme/app_colors.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({Key? key}) : super(key: key);
@@ -29,8 +30,10 @@ class DashboardScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return Scaffold(
-      backgroundColor: const Color(0xFFFFFFFF),
+      backgroundColor: isDark ? AppColors.darkScaffold : const Color(0xFFFFFFFF),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(16.0),
@@ -50,19 +53,22 @@ class DashboardScreen extends StatelessWidget {
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      children: const [
+                      children: [
                         Text(
-                          'Welcome, Nidhi',
+                          'Welcome back!',
                           style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w400,
+                            color: isDark ? AppColors.darkOnSurfaceSecondary : Colors.grey[600],
                           ),
                         ),
+                        const SizedBox(height: 4),
                         Text(
-                          'Welcome to SIMath',
+                          'Alex John',
                           style: TextStyle(
-                            fontSize: 12,
-                            color: Colors.grey,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w600,
+                            color: isDark ? AppColors.darkOnSurface : Colors.black,
                           ),
                         ),
                       ],
@@ -82,7 +88,7 @@ class DashboardScreen extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 20),
 
               // Search Bar
               Container(

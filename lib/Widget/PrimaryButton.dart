@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:si_math/theme/app_colors.dart';
 
 class PrimaryButton extends StatelessWidget {
   final String text;
@@ -12,18 +13,20 @@ class PrimaryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return GestureDetector(
       onTap: onPressed,
       child: Container(
         width: double.infinity,
         height: 60,
         decoration: BoxDecoration(
-          color: const Color(0xFFCF4233),
+          color: isDark ? AppColors.darkPrimary : AppColors.lightPrimary,
           borderRadius: BorderRadius.circular(12),
-          boxShadow: const [
+          boxShadow: [
             BoxShadow(
-              color: Color(0xFFA63C30),
-              offset: Offset(0, 4),
+              color: isDark ? AppColors.darkPrimaryDark : AppColors.lightPrimaryDark,
+              offset: const Offset(0, 4),
               blurRadius: 0,
               spreadRadius: 1,
             ),
@@ -32,18 +35,11 @@ class PrimaryButton extends StatelessWidget {
         alignment: Alignment.center,
         child: Text(
           text,
-          style: const TextStyle(
+          style: TextStyle(
             fontFamily: "Look Boys",
             fontSize: 24,
             fontWeight: FontWeight.w400,
-            color: Colors.white,
-            // shadows: [
-            //   Shadow(
-            //     offset: Offset(2, 2),
-            //     blurRadius: 4,
-            //     color: Colors.black54,
-            //   ),
-            // ],
+            color: isDark ? AppColors.darkOnPrimary : AppColors.lightOnPrimary,
           ),
         ),
       ),

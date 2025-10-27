@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:si_math/theme/app_colors.dart';
 
 class CustomButton extends StatelessWidget {
   final String text;
@@ -15,6 +16,8 @@ class CustomButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return GestureDetector(
       onTap: onPressed,
       child: Container(
@@ -22,34 +25,38 @@ class CustomButton extends StatelessWidget {
         height: 60,
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: isDark ? AppColors.darkCardBackground : Colors.white,
           borderRadius: BorderRadius.circular(16),
-          boxShadow: const [
+          boxShadow: [
             BoxShadow(
-              color: Color(0xFFFFDFDB),
-              offset: Offset(0, 4),
+              color: isDark ? AppColors.darkShadow : AppColors.lightShadow,
+              offset: const Offset(0, 4),
               blurRadius: 1,
             ),
           ],
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
-            children: [
+          children: [
             if (svgIconPath != null) ...[
               SvgPicture.asset(
-              svgIconPath!,
-              width: 22,
-              height: 22,
+                svgIconPath!,
+                width: 22,
+                height: 22,
+                colorFilter: ColorFilter.mode(
+                  isDark ? AppColors.darkOnSurface : AppColors.lightOnSurface,
+                  BlendMode.srcIn,
+                ),
               ),
               const SizedBox(width: 10),
             ],
             Text(
               text,
-              style: const TextStyle(
-              fontFamily: "Look Boys",
-              fontSize: 16,
-              fontWeight: FontWeight.w400,
-              color: Color(0xFF333333),
+              style: TextStyle(
+                fontFamily: "Look Boys",
+                fontSize: 16,
+                fontWeight: FontWeight.w400,
+                color: isDark ? AppColors.darkOnSurface : AppColors.lightOnSurface,
               ),
             ),
           ],
